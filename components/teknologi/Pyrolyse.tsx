@@ -55,11 +55,11 @@ export default function Pyrolyse({ t }: { t: TeknologiTekst["pyrolyse"] }) {
 
   return (
     <section id="pyrolyse" className="border-t border-off/10 bg-ink">
-      <div className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-6">
             <Etikett nr={t.nr}>{t.etikett}</Etikett>
-            <h2 className="mt-8 font-tight text-[clamp(2.2rem,4.8vw,5rem)] font-light leading-[1.04] tracking-[-0.03em]">
+            <h2 className="mt-8 font-tight text-[clamp(2rem,3.8vw,4rem)] font-light leading-[1.04] tracking-[-0.03em]">
               <Linjer linjer={[t.tittel]} />
             </h2>
           </div>
@@ -144,21 +144,6 @@ export default function Pyrolyse({ t }: { t: TeknologiTekst["pyrolyse"] }) {
           </div>
         </div>
 
-        <div className="mt-24 md:mt-36">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-off/45">{t.produkterTittel}</p>
-          <div className="mt-6 grid gap-px overflow-hidden rounded-md border border-off/10 bg-off/10 md:grid-cols-3">
-            {t.produkter.map((p, i) => (
-              <Tone key={p.navn} delay={i * 0.1} className="bg-ink p-6 md:p-8">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.15em]">
-                  <span className={i === 0 ? "text-red" : "text-off/40"}>{p.fase}</span>
-                  <span className="text-off/25">0{i + 1}</span>
-                </div>
-                <h3 className={`mt-10 font-tight text-3xl font-light tracking-[-0.02em] ${i === 0 ? "text-off" : "text-off/80"}`}>{p.navn}</h3>
-                <p className="mt-3 font-tight text-[15px] leading-relaxed text-off/55">{p.tekst}</p>
-              </Tone>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

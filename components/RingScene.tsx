@@ -155,7 +155,7 @@ function Disc() {
     intro.current = THREE.MathUtils.damp(intro.current, loaded ? 1 : 0, 1.6, dt);
     const k = intro.current;
 
-    const baseScale = (small ? smallScale : 1.1) * (0.2 + 0.8 * k);
+    const baseScale = (small ? smallScale : 0.95) * (0.2 + 0.8 * k);
     group.current.scale.setScalar(baseScale);
     group.current.position.set(small ? 0 : 1.5, (small ? 0.16 * viewport.height : 0) + Math.sin(t * 0.5) * 0.06, 0);
 
@@ -169,7 +169,7 @@ function Disc() {
 
     if (halo.current) {
       halo.current.position.copy(group.current.position).add(new THREE.Vector3(0, 0, -1.2));
-      halo.current.scale.setScalar((3.6 + Math.sin(t * 0.8) * 0.15) * k * (small ? smallScale : 1.1));
+      halo.current.scale.setScalar((3.6 + Math.sin(t * 0.8) * 0.15) * k * (small ? smallScale : 0.95));
     }
   });
 

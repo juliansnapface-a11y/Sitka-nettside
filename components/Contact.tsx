@@ -11,9 +11,9 @@ export default function Contact() {
     <section id="kontakt" className="relative overflow-hidden border-t border-off/10 bg-ink">
       {/* svak rød glød i bakgrunnen */}
       <div className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[90vmin] w-[90vmin] -translate-x-1/2 rounded-full bg-red/15 blur-[120px]" />
-      <div className="relative mx-auto max-w-[1440px] px-5 py-32 md:px-10 md:py-48">
+      <div className="relative mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
         <Etikett>{t.etikett}</Etikett>
-        <h2 className="mt-8 max-w-5xl font-tight text-[clamp(2.6rem,6.4vw,6.75rem)] font-light leading-[1] tracking-[-0.035em]">
+        <h2 className="mt-8 max-w-5xl font-tight text-[clamp(2.3rem,5vw,5.25rem)] font-light leading-[1] tracking-[-0.035em]">
           <Linjer linjer={[t.tittel]} />
         </h2>
         <Tone className="mt-10 grid gap-8 md:grid-cols-12">

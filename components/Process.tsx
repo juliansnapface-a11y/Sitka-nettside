@@ -21,7 +21,7 @@ export default function Process() {
         <div className="md:col-span-4">
           <div className="md:sticky md:top-28">
             <Etikett nr={t.nr}>{t.etikett}</Etikett>
-            <h2 className="mt-8 font-tight text-[clamp(2.2rem,4vw,4.2rem)] font-light leading-[1.04] tracking-[-0.03em]">
+            <h2 className="mt-8 font-tight text-[clamp(2rem,3.4vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em]">
               <Linjer linjer={[t.tittel]} />
             </h2>
             <p className="mt-6 max-w-sm font-tight text-base leading-relaxed text-off/60">{t.ingress}</p>
@@ -50,7 +50,7 @@ export default function Process() {
         <div className="space-y-24 md:col-span-7 md:col-start-6 md:space-y-36">
           {t.steg.map((s, i) => (
             <Steg key={s.nr} i={i} onAktiv={setAktiv}>
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-[#140a09]">
+              <div className={`relative w-full overflow-hidden rounded-md bg-[#140a09] ${s.video ? "aspect-video" : "aspect-[4/3]"}`}>
                 {s.video ? (
                   <Film />
                 ) : s.bilde ? (
@@ -119,7 +119,7 @@ function Film() {
   return (
     <video
       ref={video}
-      className="h-full w-full object-cover"
+      className="h-full w-full object-contain"
       src="/media/pyrolyse.mp4"
       poster="/media/pyrolyse-poster.jpg"
       muted

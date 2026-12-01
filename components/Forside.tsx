@@ -8,7 +8,6 @@ import Problem from "@/components/Problem";
 import Solution from "@/components/Solution";
 import TeknologiGlimt from "@/components/TeknologiGlimt";
 import Process from "@/components/Process";
-import Customers from "@/components/Customers";
 import Contact from "@/components/Contact";
 import { SprakProvider } from "@/components/Sprak";
 import type { Sprak } from "@/lib/sprak";
@@ -28,7 +27,6 @@ export default function Forside({ lang }: { lang: Sprak }) {
         <Solution />
         <TeknologiGlimt />
         <Process />
-        <Customers />
         <Contact />
       </main>
       <Bunn lang={lang} side="forside" />

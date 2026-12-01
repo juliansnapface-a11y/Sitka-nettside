@@ -51,7 +51,6 @@ Gå så til http://localhost:3000 i nettleseren.
 | `components/Solution.tsx` | Løsningen: flis + biokull og tre punkter |
 | `components/TeknologiGlimt.tsx` | Pyrolyse-filmen som vokser til hele skjermen, med knapp til teknologisiden |
 | `components/Process.tsx` | De fire stegene, med en liste til venstre som viser hvor du er |
-| `components/Customers.tsx` | Hvem strøet er for |
 | `components/sider/ProblemSide.tsx` | Siden «Problemet og løsningen» (/problem-og-losning og /en/problem-and-solution) |
 | `components/sider/BaerekraftSide.tsx` | Siden «Bærekraft» (/baerekraft og /en/sustainability), med tekst på begge språk |
 | `components/sider/TrippelBunnlinje.tsx`, `Karbonvalg.tsx`, `Kretslop.tsx` | De interaktive figurene på bærekraft-siden |

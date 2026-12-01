@@ -97,7 +97,7 @@ const no = {
     tekst:
       "Pyrolyse, porestruktur og overflatekjemi. Se hvordan et tre blir til et materiale som skal fange ammoniakk, lag for lag.",
     knapp: "Utforsk teknologien",
-    merke: "Pyrolyse · ca. 600 °C",
+    merke: "Fem lag · fra tre til strø",
   },
   prosess: {
     nr: "04",
@@ -133,17 +133,6 @@ const no = {
         bilde: "biokullIJord",
       },
     ] as Steg[],
-  },
-  kunder: {
-    nr: "05",
-    etikett: "For hvem",
-    tittel: "Laget for stallen.",
-    liste: [
-      { navn: "Hønsehus", tekst: "Lukt og ammoniakk er et kjent problem i hønsehus." },
-      { navn: "Rideskoler", tekst: "Mange hester, mye strø og mange folk i stallen hver dag." },
-      { navn: "Private staller", tekst: "Hesteeiere som vil ha et bedre stallmiljø." },
-      { navn: "Trav og galopp", tekst: "Større anlegg med høyt forbruk av strø." },
-    ],
   },
   kontakt: {
     etikett: "Kontakt",
@@ -243,7 +232,7 @@ const en: Innhold = {
     tekst:
       "Pyrolysis, pore structure and surface chemistry. See how a tree becomes a material designed to capture ammonia, layer by layer.",
     knapp: "Explore the technology",
-    merke: "Pyrolysis · approx. 600 °C",
+    merke: "Five layers · from tree to bedding",
   },
   prosess: {
     nr: "04",
@@ -278,17 +267,6 @@ const en: Innhold = {
           "Used bedding can be composted and become a soil improver. The carbon in the biochar stays in the soil instead of escaping into the air.",
         bilde: "biokullIJord",
       },
-    ],
-  },
-  kunder: {
-    nr: "05",
-    etikett: "Who it's for",
-    tittel: "Made for the stable.",
-    liste: [
-      { navn: "Poultry houses", tekst: "Odour and ammonia are a well-known problem in poultry houses." },
-      { navn: "Riding schools", tekst: "Lots of horses, lots of bedding and lots of people in the stable every day." },
-      { navn: "Private stables", tekst: "Horse owners who want a better stable environment." },
-      { navn: "Racing stables", tekst: "Larger facilities that use a lot of bedding." },
     ],
   },
   kontakt: {

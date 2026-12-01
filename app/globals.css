@@ -20,7 +20,9 @@
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
+/* Alt litt mindre (rem-størrelser), så overskrifter og seksjoner får plass på skjermen */
 html {
+  font-size: 93.75%;
   background: var(--black);
   color: var(--off);
   scrollbar-width: thin;
@@ -49,4 +51,10 @@ html.lenis body {
 }
 .lenis.lenis-stopped {
   overflow: clip;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 87.5%;
+  }
 }

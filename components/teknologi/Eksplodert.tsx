@@ -174,7 +174,17 @@ function lagTeksturer() {
 
 // ---------- 3D-scenen ----------
 
-function Stabel({ progress }: { progress: MotionValue<number> }) {
+// markering: lys opp én skive om gangen (av på forsiden, der den bare er en smakebit)
+// forskyv: flytt stabelen sidelengs (i 3D-enheter) på store skjermer
+export function Stabel({
+  progress,
+  markering = true,
+  forskyv = 0,
+}: {
+  progress: MotionValue<number>;
+  markering?: boolean;
+  forskyv?: number;
+}) {
   const gruppe = useRef<THREE.Group>(null);
   const lag = useRef<(THREE.Group | null)[]>([]);
   const { viewport } = useThree();
@@ -219,12 +229,13 @@ function Stabel({ progress }: { progress: MotionValue<number> }) {
     const p = progress.get();
     const t = state.clock.elapsedTime;
     const ut = THREE.MathUtils.smoothstep(p, EKSPLODER_FRA, EKSPLODER_TIL);
-    const aktiv = aktivtLag(p);
+    const aktiv = markering ? aktivtLag(p) : -1;
     const g = gruppe.current;
     if (!g) return;
 
-    g.scale.setScalar(liten ? Math.min(0.72, viewport.width * 0.19) : 0.9);
+    g.scale.setScalar(liten ? Math.min(0.72, viewport.width * 0.19) : 0.8);
     g.position.y = liten ? 0.05 : 0;
+    g.position.x = liten ? 0 : forskyv;
     g.rotation.x = 0.62 - ut * 0.12 + Math.sin(t * 0.3) * 0.02;
     g.rotation.y = t * 0.1 + p * 1.6;
 
@@ -265,7 +276,7 @@ function Stabel({ progress }: { progress: MotionValue<number> }) {
   );
 }
 
-function harWebGL() {
+export function harWebGL() {
   try {
     const c = document.createElement("canvas");
     return !!(c.getContext("webgl2") || c.getContext("webgl"));
@@ -274,7 +285,7 @@ function harWebGL() {
   }
 }
 
-class Feilgrense extends Component<{ children: ReactNode; reserve: ReactNode }, { feil: boolean }> {
+export class Feilgrense extends Component<{ children: ReactNode; reserve: ReactNode }, { feil: boolean }> {
   state = { feil: false };
   static getDerivedStateFromError() {
     return { feil: true };
@@ -340,7 +351,7 @@ export default function Eksplodert({ t }: { t: TeknologiTekst["anatomi"] }) {
                 {t.hopp} ↓
               </a>
             </div>
-            <h2 className="mt-5 font-tight text-[clamp(2rem,3.6vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em] md:mt-8">{t.tittel}</h2>
+            <h2 className="mt-5 font-tight text-[clamp(1.8rem,3vw,3rem)] font-light leading-[1.04] tracking-[-0.03em] md:mt-8">{t.tittel}</h2>
 
             <ol className="mt-5 grid grid-cols-5 gap-2 md:mt-10 md:block md:space-y-0.5">
               {t.lag.map((l, i) => (

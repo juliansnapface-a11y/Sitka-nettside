@@ -41,7 +41,7 @@ export default function Hero() {
         </Tone>
         <div className="mt-5 grid items-end gap-8 md:grid-cols-12">
           {/* Hovedoverskriften (h1) på forsiden: det Google leser som «hva siden handler om» */}
-          <h1 className="font-tight text-[clamp(2.6rem,6.4vw,6.75rem)] font-light leading-[1] tracking-[-0.035em] md:col-span-8">
+          <h1 className="font-tight text-[clamp(2.3rem,5vw,5.25rem)] font-light leading-[1] tracking-[-0.035em] md:col-span-8">
             <span className="sr-only">Sitka: </span>
             <Linjer linjer={t.tittel} play={loaded} delay={0.3} farger={["text-off", "text-off/45"]} />
           </h1>

@@ -170,7 +170,7 @@ export default function Porer({ t }: { t: TeknologiTekst["porer"] }) {
         <div className="mx-auto grid h-full max-w-[1440px] grid-rows-[auto_1fr] gap-4 px-5 pb-8 pt-20 md:grid-cols-12 md:grid-rows-1 md:gap-10 md:px-10 md:pb-10 md:pt-24">
           <div className="flex flex-col md:col-span-5 md:justify-center">
             <Etikett nr={t.nr}>{t.etikett}</Etikett>
-            <h2 className="mt-5 font-tight text-[clamp(2rem,3.6vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em] md:mt-8">{t.tittel}</h2>
+            <h2 className="mt-5 font-tight text-[clamp(1.8rem,3vw,3rem)] font-light leading-[1.04] tracking-[-0.03em] md:mt-8">{t.tittel}</h2>
             <p className="mt-5 hidden max-w-md font-tight text-base leading-relaxed text-off/60 md:block">{t.tekst}</p>
             <ol className="mt-6 space-y-4 md:mt-12 md:space-y-6">
               {t.nivaer.map((n, i) => (

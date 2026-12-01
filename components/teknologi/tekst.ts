@@ -75,12 +75,6 @@ const no = {
       { temp: "300–500 °C", navn: "Aktiv pyrolyse", tekst: "Cellulose og deler av ligninet spaltes. Det meste av massen går av som gass og damp." },
       { temp: "> 500 °C", navn: "Karbonisering", tekst: "Karbonet ordner seg i aromatiske strukturer. Porer åpnes når flyktige stoffer forsvinner." },
     ],
-    produkterTittel: "Tre produkter",
-    produkter: [
-      { fase: "Fast", navn: "Biokull", tekst: "Karbonrikt og porøst. Det er dette vi bruker." },
-      { fase: "Væske", navn: "Bio-olje", tekst: "Damp som kondenserer til en mørk væske." },
-      { fase: "Gass", navn: "Pyrolysegass", tekst: "Blant annet CO, H₂, CH₄ og CO₂. Kan brennes for å varme opp selve prosessen." },
-    ],
   },
   porer: {
     nr: "03",
@@ -143,23 +137,8 @@ const no = {
       { navn: "Jord", tekst: "Lagring" },
     ],
   },
-  spesifikasjoner: {
-    nr: "06",
-    etikett: "Spesifikasjoner",
-    tittel: "Kort fortalt.",
-    rader: [
-      { navn: "Råstoff", verdi: "Sitkagran (Picea sitchensis) som fjernes for å ta vare på naturen" },
-      { navn: "Prosess", verdi: "Pyrolyse" },
-      { navn: "Temperatur", verdi: "Ca. 600 °C" },
-      { navn: "Atmosfære", verdi: "Nesten uten oksygen" },
-      { navn: "Sammensetning", verdi: "Biokull blandet med flis" },
-      { navn: "Bruk", verdi: "Hønsehus og staller" },
-      { navn: "Etter bruk", verdi: "Kompostering og jordforbedring" },
-      { navn: "Status", verdi: "Prototype. Test i stall er under planlegging." },
-    ],
-  },
   neste: {
-    nr: "07",
+    nr: "06",
     etikett: "Neste steg",
     tittel: "Fra teori til målinger.",
     tekst:
@@ -241,12 +220,6 @@ const en: TeknologiTekst = {
       { temp: "300–500 °C", navn: "Active pyrolysis", tekst: "Cellulose and part of the lignin decompose. Most of the mass leaves as gas and vapour." },
       { temp: "> 500 °C", navn: "Carbonisation", tekst: "The carbon arranges into aromatic structures. Pores open as volatiles leave." },
     ],
-    produkterTittel: "Three products",
-    produkter: [
-      { fase: "Solid", navn: "Biochar", tekst: "Carbon-rich and porous. This is what we use." },
-      { fase: "Liquid", navn: "Bio-oil", tekst: "Vapour that condenses into a dark liquid." },
-      { fase: "Gas", navn: "Pyrolysis gas", tekst: "Including CO, H₂, CH₄ and CO₂. Can be burned to heat the process itself." },
-    ],
   },
   porer: {
     nr: "03",
@@ -309,23 +282,8 @@ const en: TeknologiTekst = {
       { navn: "Soil", tekst: "Storage" },
     ],
   },
-  spesifikasjoner: {
-    nr: "06",
-    etikett: "Specifications",
-    tittel: "In short.",
-    rader: [
-      { navn: "Feedstock", verdi: "Sitka spruce (Picea sitchensis) removed to protect nature" },
-      { navn: "Process", verdi: "Pyrolysis" },
-      { navn: "Temperature", verdi: "Approx. 600 °C" },
-      { navn: "Atmosphere", verdi: "Almost no oxygen" },
-      { navn: "Composition", verdi: "Biochar mixed with wood shavings" },
-      { navn: "Use", verdi: "Poultry houses and stables" },
-      { navn: "After use", verdi: "Composting and soil improvement" },
-      { navn: "Status", verdi: "Prototype. A stable trial is being planned." },
-    ],
-  },
   neste: {
-    nr: "07",
+    nr: "06",
     etikett: "Next step",
     tittel: "From theory to measurements.",
     tekst:
