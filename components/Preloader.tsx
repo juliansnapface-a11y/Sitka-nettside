@@ -48,7 +48,7 @@ export default function Preloader() {
         >
           <motion.svg
             viewBox="0 0 200 200"
-            className="h-40 w-40 md:h-56 md:w-56"
+            className="h-24 w-24 md:h-28 md:w-28"
             animate={{ rotate: 90 }}
             transition={{ duration: 2.4, ease: "easeInOut" }}
           >
@@ -87,7 +87,7 @@ export default function Preloader() {
           </motion.svg>
           <div className="mt-10 overflow-hidden">
             <motion.p
-              className="font-display text-sm uppercase tracking-[0.5em] text-off/70"
+              className="font-mono text-[11px] uppercase tracking-[0.3em] text-off/55"
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               transition={{ delay: 0.3, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -95,11 +95,10 @@ export default function Preloader() {
               {tekst}
             </motion.p>
           </div>
-          <div className="absolute bottom-8 right-8 font-display text-7xl font-bold tabular-nums text-red md:text-9xl">
-            {count}
-            <span className="text-off/40">%</span>
+          <div className="absolute bottom-8 right-5 font-mono text-[11px] tabular-nums tracking-[0.15em] text-off/45 md:right-10">
+            {String(count).padStart(3, "0")} / 100
           </div>
-          <div className="absolute bottom-0 left-0 h-1 bg-red" style={{ width: `${count}%` }} />
+          <div className="absolute bottom-0 left-0 h-px bg-red" style={{ width: `${count}%` }} />
         </motion.div>
       )}
     </AnimatePresence>

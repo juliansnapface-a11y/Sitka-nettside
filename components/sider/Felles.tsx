@@ -4,14 +4,10 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { bilder, bildeTekst, type BildeNavn } from "@/components/bilder";
 import { Kreditt } from "@/components/Photo";
-import { SprakBytter } from "@/components/Sprak";
+import Toppmeny from "@/components/ny/Toppmeny";
+import Bunn from "@/components/ny/Bunn";
 import { kontakt } from "@/components/innhold";
-import { sider, type Side, type Sprak } from "@/lib/sprak";
-
-const meny = {
-  no: { forside: "Forsiden", problem: "Problemet og løsningen", baerekraft: "Bærekraft", tilForsiden: "Til forsiden" },
-  en: { forside: "Home", problem: "Problem and solution", baerekraft: "Sustainability", tilForsiden: "Back to home" },
-};
+import type { Side, Sprak } from "@/lib/sprak";
 
 // Gjør **slik** om til fet skrift i en tekst
 export function Rik({ tekst }: { tekst: string }) {
@@ -24,63 +20,19 @@ export function Rik({ tekst }: { tekst: string }) {
   );
 }
 
+// Samme meny og bunn som på forsiden og teknologisiden
 export function SideHeader({ lang, side }: { lang: Sprak; side: Side }) {
-  const m = meny[lang];
-  const lenker: { side: Side; tekst: string }[] = [
-    { side: "problem", tekst: m.problem },
-    { side: "baerekraft", tekst: m.baerekraft },
-  ];
   return (
-    <header className="sticky top-0 z-40 border-b border-off/10 bg-ink/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-10">
-        <a href={sider.forside[lang]} className="flex shrink-0 items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/media/sitka-ikon.svg" alt="" className="h-8 w-8" />
-          <span className="font-display text-xl font-bold tracking-[0.12em]">SITKA</span>
-        </a>
-        <nav className="flex items-center gap-4 md:gap-7">
-          {lenker.map((l) => (
-            <a
-              key={l.side}
-              href={sider[l.side][lang]}
-              aria-current={l.side === side ? "page" : undefined}
-              className={`hidden font-display text-sm uppercase tracking-[0.2em] transition-colors hover:text-red md:block ${
-                l.side === side ? "text-red" : "text-off/70"
-              }`}
-            >
-              {l.tekst}
-            </a>
-          ))}
-          <SprakBytter side={side} className="text-off" />
-        </nav>
-      </div>
-      {/* mobil: lenkene på egen rad */}
-      <nav className="flex gap-5 overflow-x-auto border-t border-off/10 px-5 py-2.5 md:hidden">
-        {[{ side: "forside" as Side, tekst: m.forside }, ...lenker].map((l) => (
-          <a
-            key={l.side}
-            href={sider[l.side][lang]}
-            className={`shrink-0 font-display text-xs uppercase tracking-[0.2em] ${l.side === side ? "text-red" : "text-off/70"}`}
-          >
-            {l.tekst}
-          </a>
-        ))}
-      </nav>
-    </header>
+    <>
+      <Toppmeny lang={lang} side={side} />
+      {/* plass til menyen, som ligger fast øverst */}
+      <div id="top" className="h-16 md:h-20" />
+    </>
   );
 }
 
-export function SideFooter({ lang }: { lang: Sprak }) {
-  return (
-    <footer className="border-t border-off/10">
-      <div className="mx-auto flex max-w-6xl justify-between px-5 py-10 text-sm text-off/50 md:px-10">
-        <span>© 2026 Sitka</span>
-        <a href={sider.forside[lang]} className="hover:text-red">
-          {meny[lang].tilForsiden}
-        </a>
-      </div>
-    </footer>
-  );
+export function SideFooter({ lang, side = "forside" }: { lang: Sprak; side?: Side }) {
+  return <Bunn lang={lang} side={side} />;
 }
 
 export function Bilde({

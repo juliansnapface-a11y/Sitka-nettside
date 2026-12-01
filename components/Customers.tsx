@@ -1,54 +1,37 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
-import { PlakatTittel } from "./Text";
 import { innhold } from "./innhold";
 import { useSprak } from "./Sprak";
-import { Etikett } from "./Plakat";
+import { Etikett, Linjer, ease } from "./ny/Animasjon";
 
-// Hvem strøet er for, i plakat-stil: mørk bakgrunn, stor rød årring som snurrer når du scroller
+// For hvem: en enkel liste med tynne streker mellom radene
 export default function Customers() {
   const t = innhold[useSprak()].kunder;
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const rotate = useTransform(scrollYProgress, [0, 1], [-60, 60]);
+  const ref = useRef<HTMLUListElement>(null);
+  const synlig = useInView(ref, { once: true, margin: "-10% 0px" });
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-ink px-5 py-24 text-off md:px-10 md:py-36">
-      {/* stor rød årring, med uskarpe kopier bak (som på plakaten «Rent, tørt og luktfritt») */}
-      <motion.div
-        aria-hidden
-        style={{ rotate }}
-        className="pointer-events-none absolute -right-[30vw] top-1/2 h-[90vw] w-[90vw] -translate-y-1/2 opacity-40 md:-right-[12vw] md:h-[52vw] md:w-[52vw] md:opacity-100"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/sitka-ikon-rod.svg" alt="" className="absolute inset-0 h-full w-full -translate-x-[8%] opacity-30 blur-2xl" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/sitka-ikon-rod.svg" alt="" className="absolute inset-0 h-full w-full opacity-90" />
-      </motion.div>
-
-      <div className="relative md:w-[58%]">
-        <Etikett className="text-red">{t.kicker}</Etikett>
-        <PlakatTittel deler={t.tittel} className="mt-6 text-[17vw] md:text-[9vw]" farger={["text-off", "text-off/80", "text-red"]} />
-
-        <ul className="mt-12 border-t border-off/20 md:mt-16">
+    <section id="kunder" className="border-t border-off/10 bg-ink">
+      <div className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+        <Etikett nr={t.nr}>{t.etikett}</Etikett>
+        <h2 className="mt-8 font-tight text-[clamp(2.2rem,4.8vw,5rem)] font-light leading-[1.04] tracking-[-0.03em]">
+          <Linjer linjer={[t.tittel]} />
+        </h2>
+        <ul ref={ref} className="mt-16 md:mt-24">
           {t.liste.map((k, i) => (
             <motion.li
               key={k.navn}
-              className="group flex flex-col gap-1 border-b border-off/20 py-5 md:flex-row md:items-baseline md:justify-between md:gap-6"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-5%" }}
-              transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative grid gap-3 border-t border-off/12 py-8 md:grid-cols-12 md:items-baseline md:gap-10 md:py-10"
+              initial={{ opacity: 0, y: 30 }}
+              animate={synlig ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 1, delay: i * 0.1, ease }}
             >
-              <span className="flex items-baseline gap-4">
-                <span className="font-display text-sm text-red">0{i + 1}</span>
-                <span className="font-display text-3xl font-bold uppercase transition-colors group-hover:text-red md:text-4xl">
-                  {k.navn}
-                </span>
-              </span>
-              <span className="text-sm text-off/70 md:max-w-xs md:text-right md:text-base">{k.tekst}</span>
+              <span className="absolute left-0 top-[-1px] block h-px w-0 bg-red transition-[width] duration-700 group-hover:w-full" />
+              <span className="font-mono text-[11px] tracking-[0.18em] text-off/35 transition-colors group-hover:text-red md:col-span-1">0{i + 1}</span>
+              <h3 className="font-tight text-3xl font-light tracking-[-0.02em] md:col-span-5 md:text-5xl">{k.navn}</h3>
+              <p className="font-tight text-base leading-relaxed text-off/55 md:col-span-5 md:col-start-8 md:text-[17px]">{k.tekst}</p>
             </motion.li>
           ))}
         </ul>

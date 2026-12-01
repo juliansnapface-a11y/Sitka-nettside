@@ -536,7 +536,7 @@ export default function BaerekraftSide({ lang }: { lang: Sprak }) {
         <KontaktBlokk lang={lang} />
       </main>
 
-      <SideFooter lang={lang} />
+      <SideFooter lang={lang} side="baerekraft" />
     </div>
   );
 }

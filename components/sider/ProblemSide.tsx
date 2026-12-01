@@ -362,7 +362,7 @@ export default function ProblemSide({ lang }: { lang: Sprak }) {
         <KontaktBlokk lang={lang} />
       </main>
 
-      <SideFooter lang={lang} />
+      <SideFooter lang={lang} side="problem" />
     </div>
   );
 }
