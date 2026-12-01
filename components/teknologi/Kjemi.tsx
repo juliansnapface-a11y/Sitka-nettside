@@ -95,10 +95,10 @@ function Figur({ t }: { t: TeknologiTekst["kjemi"]["figur"] }) {
 export default function Kjemi({ t }: { t: TeknologiTekst["kjemi"] }) {
   return (
     <section id="kjemi" className="border-t border-off/10 bg-ink">
-      <div className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
         <Etikett nr={t.nr}>{t.etikett}</Etikett>
         <div className="mt-8 grid gap-10 md:grid-cols-12">
-          <h2 className="font-tight text-[clamp(2.2rem,4.8vw,5rem)] font-light leading-[1.04] tracking-[-0.03em] md:col-span-7">
+          <h2 className="font-tight text-[clamp(2rem,3.8vw,4rem)] font-light leading-[1.04] tracking-[-0.03em] md:col-span-7">
             <Linjer linjer={[t.tittel]} />
           </h2>
           <Tone className="md:col-span-4 md:col-start-9 md:pt-4">

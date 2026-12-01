@@ -12,9 +12,9 @@ export default function Problem() {
   const t = innhold[lang].problem;
   return (
     <section id="problemet" className="border-t border-off/10 bg-ink">
-      <div className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
         <Etikett nr={t.nr}>{t.etikett}</Etikett>
-        <h2 className="mt-8 max-w-4xl font-tight text-[clamp(2.2rem,4.8vw,5rem)] font-light leading-[1.04] tracking-[-0.03em]">
+        <h2 className="mt-8 max-w-4xl font-tight text-[clamp(2rem,3.8vw,4rem)] font-light leading-[1.04] tracking-[-0.03em]">
           <Linjer linjer={[t.tittel]} />
         </h2>
 

@@ -17,11 +17,11 @@ export default function Solution() {
 
   return (
     <section id="losningen" className="border-t border-off/10 bg-ink">
-      <div className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-7">
             <Etikett nr={t.nr}>{t.etikett}</Etikett>
-            <h2 className="mt-8 font-tight text-[clamp(2.2rem,4.8vw,5rem)] font-light leading-[1.04] tracking-[-0.03em]">
+            <h2 className="mt-8 font-tight text-[clamp(2rem,3.8vw,4rem)] font-light leading-[1.04] tracking-[-0.03em]">
               <Linjer linjer={[t.tittel]} />
             </h2>
           </div>

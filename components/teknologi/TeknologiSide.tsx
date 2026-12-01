@@ -37,7 +37,7 @@ function Topp({ t }: { t: TeknologiTekst["hero"] }) {
         <Tone play={klar} delay={0.1} y={10}>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-off/55">{t.etikett}</p>
         </Tone>
-        <h1 className="mt-5 max-w-5xl font-tight text-[clamp(2.6rem,6.4vw,6.75rem)] font-light leading-[1] tracking-[-0.035em]">
+        <h1 className="mt-5 max-w-5xl font-tight text-[clamp(2.3rem,5vw,5.25rem)] font-light leading-[1] tracking-[-0.035em]">
           <Linjer linjer={t.tittel} play={klar} delay={0.2} farger={["text-off", "text-off/45"]} />
         </h1>
         <Tone play={klar} delay={0.7} className="mt-7">
@@ -66,10 +66,10 @@ function Karbon({ t }: { t: TeknologiTekst["karbon"] }) {
   const synlig = useInView(ref, { once: true, margin: "-15% 0px" });
   return (
     <section id="karbon" className="border-t border-off/10 bg-ink">
-      <div className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
         <Etikett nr={t.nr}>{t.etikett}</Etikett>
         <div className="mt-8 grid gap-10 md:grid-cols-12">
-          <h2 className="font-tight text-[clamp(2.2rem,4.8vw,5rem)] font-light leading-[1.04] tracking-[-0.03em] md:col-span-7">
+          <h2 className="font-tight text-[clamp(2rem,3.8vw,4rem)] font-light leading-[1.04] tracking-[-0.03em] md:col-span-7">
             <Linjer linjer={[t.tittel]} />
           </h2>
           <Tone className="md:col-span-4 md:col-start-9 md:pt-4">
@@ -117,44 +117,13 @@ function Karbon({ t }: { t: TeknologiTekst["karbon"] }) {
   );
 }
 
-function Spesifikasjoner({ t }: { t: TeknologiTekst["spesifikasjoner"] }) {
-  const ref = useRef<HTMLDListElement>(null);
-  const synlig = useInView(ref, { once: true, margin: "-10% 0px" });
-  return (
-    <section id="spesifikasjoner" className="border-t border-off/10 bg-ink">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-28 md:grid-cols-12 md:gap-10 md:px-10 md:py-40">
-        <div className="md:col-span-4">
-          <Etikett nr={t.nr}>{t.etikett}</Etikett>
-          <h2 className="mt-8 font-tight text-[clamp(2.2rem,4vw,4.2rem)] font-light leading-[1.04] tracking-[-0.03em]">
-            <Linjer linjer={[t.tittel]} />
-          </h2>
-        </div>
-        <dl ref={ref} className="md:col-span-7 md:col-start-6">
-          {t.rader.map((r, i) => (
-            <motion.div
-              key={r.navn}
-              className="grid gap-2 border-t border-off/12 py-5 sm:grid-cols-3 sm:gap-6"
-              initial={{ opacity: 0, x: -12 }}
-              animate={synlig ? { opacity: 1, x: 0 } : undefined}
-              transition={{ duration: 0.8, delay: i * 0.06, ease }}
-            >
-              <dt className="font-mono text-[11px] uppercase tracking-[0.15em] text-off/40 sm:pt-1">{r.navn}</dt>
-              <dd className="font-tight text-[17px] text-off/85 sm:col-span-2">{r.verdi}</dd>
-            </motion.div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  );
-}
-
 function Neste({ t }: { t: TeknologiTekst["neste"] }) {
   return (
     <section id="neste" className="relative overflow-hidden border-t border-off/10 bg-ink">
       <div className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[90vmin] w-[90vmin] -translate-x-1/2 rounded-full bg-red/15 blur-[120px]" />
-      <div className="relative mx-auto max-w-[1440px] px-5 py-32 md:px-10 md:py-48">
+      <div className="relative mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
         <Etikett nr={t.nr}>{t.etikett}</Etikett>
-        <h2 className="mt-8 max-w-5xl font-tight text-[clamp(2.6rem,6.4vw,6.75rem)] font-light leading-[1] tracking-[-0.035em]">
+        <h2 className="mt-8 max-w-5xl font-tight text-[clamp(2.3rem,5vw,5.25rem)] font-light leading-[1] tracking-[-0.035em]">
           <Linjer linjer={[t.tittel]} />
         </h2>
         <div className="mt-12 grid gap-12 md:grid-cols-12">
@@ -188,10 +157,10 @@ export default function TeknologiSide({ lang }: { lang: Sprak }) {
       <main>
         <Topp t={t.hero} />
         <section id="intro" className="bg-ink">
-          <div className="mx-auto max-w-[1440px] px-5 py-32 md:px-10 md:py-48">
+          <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
             <ScrollOrd
               tekst={t.intro}
-              className="max-w-[24ch] font-tight text-[clamp(1.8rem,3.8vw,4rem)] font-light leading-[1.14] tracking-[-0.03em] md:max-w-[28ch]"
+              className="max-w-[24ch] font-tight text-[clamp(1.6rem,3.2vw,3.3rem)] font-light leading-[1.14] tracking-[-0.03em] md:max-w-[28ch]"
             />
           </div>
         </section>
@@ -200,7 +169,6 @@ export default function TeknologiSide({ lang }: { lang: Sprak }) {
         <Porer t={t.porer} />
         <Kjemi t={t.kjemi} />
         <Karbon t={t.karbon} />
-        <Spesifikasjoner t={t.spesifikasjoner} />
         <Neste t={t.neste} />
       </main>
       <Bunn lang={lang} side="teknologi" />

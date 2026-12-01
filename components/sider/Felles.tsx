@@ -1,7 +1,6 @@
-// Felles byggeklosser for undersidene (Problemet og løsningen, Bærekraft)
+// Felles byggeklosser for undersidene (mest brukt av Bærekraft-siden)
 
 import Image from "next/image";
-import type { ReactNode } from "react";
 import { bilder, bildeTekst, type BildeNavn } from "@/components/bilder";
 import { Kreditt } from "@/components/Photo";
 import Toppmeny from "@/components/ny/Toppmeny";
@@ -65,23 +64,6 @@ export function Bilde({
         <Kreditt b={b} />
       </figcaption>
     </figure>
-  );
-}
-
-export function Kapittel({ id, nr, kicker, tittel, children }: { id: string; nr: string; kicker: string; tittel: string; children: ReactNode }) {
-  return (
-    <section id={id} className="scroll-mt-28 border-t border-off/10 py-20 md:py-28">
-      <div className="grid gap-10 md:grid-cols-12">
-        <div className="md:col-span-4">
-          <div className="font-display text-7xl font-bold leading-none text-red md:text-8xl">{nr}</div>
-          <p className="mt-4 font-display text-xs uppercase tracking-[0.35em] text-off/50">{kicker}</p>
-        </div>
-        <div className="md:col-span-8">
-          <h2 className="font-display text-4xl font-bold uppercase leading-[0.95] md:text-6xl">{tittel}</h2>
-          <div className="mt-8 space-y-6 text-lg leading-relaxed text-off/75 [&_strong]:font-semibold [&_strong]:text-off">{children}</div>
-        </div>
-      </div>
-    </section>
   );
 }
 
