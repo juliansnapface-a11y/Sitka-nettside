@@ -144,7 +144,7 @@ function Disc() {
     return { mats: [sideMat, faceMat, faceMat], haloTex: new THREE.CanvasTexture(hc) };
   }, []);
 
-  // Smale skjermer (mobil): mindre skive, midtstilt og lenger ned, så den ikke dekker teksten
+  // Smale skjermer (mobil): mindre skive, midtstilt og høyt oppe, så den ikke dekker teksten nederst
   const small = viewport.width < 6;
   const smallScale = THREE.MathUtils.clamp(viewport.width * 0.29, 0.5, 0.95);
 
@@ -157,7 +157,7 @@ function Disc() {
 
     const baseScale = (small ? smallScale : 1.1) * (0.2 + 0.8 * k);
     group.current.scale.setScalar(baseScale);
-    group.current.position.set(small ? 0 : 1.5, (small ? -0.2 * viewport.height : 0) + Math.sin(t * 0.5) * 0.06, 0);
+    group.current.position.set(small ? 0 : 1.5, (small ? 0.16 * viewport.height : 0) + Math.sin(t * 0.5) * 0.06, 0);
 
     group.current.rotation.x = 0.25 + Math.sin(t * 0.3) * 0.05;
     group.current.rotation.y = t * 0.18 + (1 - k) * 4;
@@ -273,7 +273,8 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
-export default function RingScene() {
+// pause: stopper bevegelsen (knappen «Pause bevegelse» øverst på forsiden)
+export default function RingScene({ pause = false }: { pause?: boolean }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   const [webgl] = useState(hasWebGL);
@@ -291,7 +292,7 @@ export default function RingScene() {
       {webgl ? (
         <Boundary>
           <Canvas
-            frameloop={visible ? "always" : "never"}
+            frameloop={visible && !pause ? "always" : "never"}
             dpr={[1, 2]}
             camera={{ position: [0, 0, 7], fov: 35 }}
             gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}

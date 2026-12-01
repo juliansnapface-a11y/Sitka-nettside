@@ -21,12 +21,12 @@ export function useSprak() {
 export function SprakBytter({ side, className = "" }: { side: Side; className?: string }) {
   const lang = useSprak();
   return (
-    <div className={`flex items-center gap-1 font-display text-xs uppercase tracking-[0.2em] ${className}`} aria-label="Språk / Language">
+    <div className={`flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.15em] ${className}`} aria-label="Språk / Language">
       {(["no", "en"] as const).map((l, i) => (
         <span key={l} className="flex items-center gap-1">
           {i > 0 && <span className="opacity-40">/</span>}
           {l === lang ? (
-            <span className="underline decoration-2 underline-offset-4" aria-current="true">
+            <span className="underline decoration-red decoration-1 underline-offset-[6px]" aria-current="true">
               {l === "no" ? "NO" : "EN"}
             </span>
           ) : (

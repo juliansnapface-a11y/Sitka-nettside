@@ -4,6 +4,7 @@
 //  All tekst står to ganger: først på norsk (no), så på engelsk (en).
 //  Endrer du noe på norsk, husk å endre det på engelsk også.
 //  Ting merket «FYLL INN» kan dere fylle ut senere.
+//  Teksten på teknologisiden ligger i components/teknologi/tekst.ts
 // ============================================================
 
 import type { Sprak } from "@/lib/sprak";
@@ -20,48 +21,56 @@ type Steg = { nr: string; tittel: string; tekst: string; bilde?: BildeNavn; vide
 
 const no = {
   meny: {
-    problemet: "Problemet",
-    losningen: "Løsningen",
-    prosessen: "Prosessen",
+    teknologi: "Teknologi",
+    problem: "Problemet og løsningen",
     baerekraft: "Bærekraft",
-    lesMer: "Les mer",
     kontakt: "Kontakt",
     menyKnapp: "Meny",
+    lukk: "Lukk",
   },
   preloader: "Sitka · Bærekraftig strø",
   hero: {
     etikett: "Strøprodukt for hønsehus og stall",
-    tittel: ["Strø med biokull", "fra", "sitkagran."],
-    merke: "Fra invasiv gran",
+    tittel: ["Strø med biokull", "fra sitkagran."],
     ingress: "Vi gjør en fremmed tresort om til biokull som skal binde lukt, fukt og ammoniakk i hønsehus og staller.",
-    seHvordan: "Se hvordan",
-    taKontakt: "Ta kontakt",
+    utforsk: "Utforsk teknologien",
+    kontakt: "Ta kontakt",
+    pause: "Pause bevegelse",
+    spill: "Start bevegelse",
     scroll: "Scroll",
   },
+  // Den store teksten som lyser opp ord for ord når du scroller
+  intro:
+    "Sitkagran er et fremmed treslag som tar over norsk natur. Vi gjør det om til biokull, et porøst karbonmateriale som skal binde lukt, fukt og ammoniakk i stallen. Når strøet er brukt, går karbonet tilbake til jorda.",
   problem: {
-    ord: "Problemet",
-    // Overskrift som på plakatene: [svart, lite ord i kursiv, rødt]
-    ammoniakkTittel: ["Stikkende luft", "i", "stallen."],
-    ammoniakkMerke: "Ammoniakk",
-    ammoniakkTekst:
-      "Når urin og møkk brytes ned, dannes ammoniakk. Gassen lukter stikkende, gjør lufta tung og kan irritere luftveiene og øynene til både dyr og mennesker.",
-    ammoniakkUthev: ["ammoniakk", "luftveiene"],
-    granTittel: ["En gran", "på", "avveie."],
-    granMerke: "Fremmed art",
-    granTekst:
-      "Sitkagran stenger ute lyset, så plantene som hører hjemme her forsvinner. Etter dem forsvinner insekter og fugler. Treet truer blant annet den sterkt truede kystlyngheia, og det sprer seg av seg selv.",
-    granUthev: ["lyset", "kystlynghei"],
-    granNotat: "Sitkagran er en fremmed art i norsk natur. Vi ser treet som en ressurs i stedet for et problem.",
+    nr: "01",
+    etikett: "Problemet",
+    tittel: "To problemer. Én råvare.",
+    punkter: [
+      {
+        tittel: "Stikkende luft i stallen",
+        tekst:
+          "Når urin og møkk brytes ned, dannes ammoniakk. Gassen lukter stikkende, gjør lufta tung og kan irritere luftveiene og øynene til både dyr og mennesker.",
+        bilde: "honer" as BildeNavn,
+      },
+      {
+        tittel: "En gran på avveie",
+        tekst:
+          "Sitkagran stenger ute lyset, så plantene som hører hjemme her forsvinner. Etter dem forsvinner insekter og fugler. Treet truer blant annet den sterkt truede kystlyngheia, og det sprer seg av seg selv.",
+        bilde: "sitkagran" as BildeNavn,
+      },
+    ],
     lesMer: "Les mer om problemet",
   },
   losning: {
-    kicker: "Løsningen",
-    tittel: ["Strø", "med", "biokull."],
+    nr: "02",
+    etikett: "Løsningen",
+    tittel: "Strø med biokull.",
+    tekst:
+      "Vi blander biokull fra sitkagran med flis. Biokullet skal fungere som en svamp i strøet og fange opp det som ellers ville lukte og fordampe.",
     flis: "Treflis",
     biokull: "Biokull",
     resultat: "Sitka-strø",
-    tekst:
-      "Vi blander biokull fra sitkagran med flis. Biokullet skal fungere som en svamp i strøet og fange opp det som ellers ville lukte og fordampe.",
     lesMer: "Les mer om løsningen",
     kort: [
       {
@@ -81,14 +90,20 @@ const no = {
       },
     ],
   },
+  teknologi: {
+    nr: "03",
+    etikett: "Teknologi",
+    tittel: "Bygget på materialvitenskap.",
+    tekst:
+      "Pyrolyse, porestruktur og overflatekjemi. Se hvordan et tre blir til et materiale som skal fange ammoniakk, lag for lag.",
+    knapp: "Utforsk teknologien",
+    merke: "Pyrolyse · ca. 600 °C",
+  },
   prosess: {
-    kicker: "Prosessen · fra tre til jord",
-    tittelA: "Fra",
-    tittelB: "problem",
-    tittelC: "til ressurs.",
+    nr: "04",
+    etikett: "Prosessen",
+    tittel: "Fra problem til ressurs.",
     ingress: "Fire steg fra en uønsket gran til et strø som gjør stallen bedre, og så tilbake til jorda.",
-    scroll: "Scroll →",
-    videoMerke: "ca. 600 °C · nesten uten O",
     steg: [
       {
         nr: "01",
@@ -107,8 +122,7 @@ const no = {
       {
         nr: "03",
         tittel: "Blandes til strø",
-        tekst:
-          "Biokullet blandes med flis. Resultatet er et strø, eller en tilsetning til vanlig strø, for hønsehus og staller.",
+        tekst: "Biokullet blandes med flis. Resultatet er et strø for hønsehus og staller.",
         bilde: "flis",
       },
       {
@@ -121,8 +135,9 @@ const no = {
     ] as Steg[],
   },
   kunder: {
-    kicker: "For hvem",
-    tittel: ["Laget", "for", "stallen."],
+    nr: "05",
+    etikett: "For hvem",
+    tittel: "Laget for stallen.",
     liste: [
       { navn: "Hønsehus", tekst: "Lukt og ammoniakk er et kjent problem i hønsehus." },
       { navn: "Rideskoler", tekst: "Mange hester, mye strø og mange folk i stallen hver dag." },
@@ -131,12 +146,19 @@ const no = {
     ],
   },
   kontakt: {
-    kicker: "Kontakt",
-    tittel: ["Vil du teste Sitka", "i", "stallen?"],
+    etikett: "Kontakt",
+    tittel: "Vil du teste Sitka i stallen?",
     tekst: "Har du en stall eller et hønsehus, eller vil du samarbeide med oss? Send oss en melding.",
     epostSnart: "E-post kommer snart",
     sendEpost: "Send e-post",
-    tilToppen: "Til toppen ↑",
+  },
+  bunn: {
+    sider: "Sider",
+    forside: "Forside",
+    kontakt: "Kontakt",
+    sprak: "Språk",
+    tilToppen: "Til toppen",
+    slagord: "Bærekraftig strø med biokull fra sitkagran.",
   },
   foto: "Foto",
 };
@@ -145,48 +167,56 @@ export type Innhold = typeof no;
 
 const en: Innhold = {
   meny: {
-    problemet: "The problem",
-    losningen: "The solution",
-    prosessen: "The process",
+    teknologi: "Technology",
+    problem: "Problem and solution",
     baerekraft: "Sustainability",
-    lesMer: "Learn more",
     kontakt: "Contact",
     menyKnapp: "Menu",
+    lukk: "Close",
   },
   preloader: "Sitka · Sustainable bedding",
   hero: {
     etikett: "Bedding for poultry houses and stables",
-    tittel: ["Biochar bedding", "from", "Sitka spruce."],
-    merke: "From invasive spruce",
+    tittel: ["Biochar bedding", "from Sitka spruce."],
     ingress:
       "We turn an invasive tree species into biochar, designed to bind odour, moisture and ammonia in poultry houses and stables.",
-    seHvordan: "See how",
-    taKontakt: "Get in touch",
+    utforsk: "Explore the technology",
+    kontakt: "Get in touch",
+    pause: "Pause motion",
+    spill: "Play motion",
     scroll: "Scroll",
   },
+  intro:
+    "Sitka spruce is an invasive tree that is taking over Norwegian nature. We turn it into biochar, a porous carbon material designed to bind odour, moisture and ammonia in the stable. Once the bedding is used, the carbon goes back to the soil.",
   problem: {
-    ord: "Problem",
-    ammoniakkTittel: ["Stinging air", "in", "the stable."],
-    ammoniakkMerke: "Ammonia",
-    ammoniakkTekst:
-      "When urine and manure break down, ammonia is formed. The gas has a sharp smell, makes the air heavy and can irritate the airways and eyes of both animals and people.",
-    ammoniakkUthev: ["ammonia", "airways"],
-    granTittel: ["A tree", "out of", "place."],
-    granMerke: "Invasive species",
-    granTekst:
-      "Sitka spruce blocks out the light, so the plants that belong here disappear. Insects and birds follow. Among other things, the tree threatens Norway's endangered coastal heathland, and it spreads on its own.",
-    granUthev: ["light", "heathland"],
-    granNotat: "Sitka spruce is an invasive species in Norway. We see the tree as a resource rather than a problem.",
+    nr: "01",
+    etikett: "The problem",
+    tittel: "Two problems. One raw material.",
+    punkter: [
+      {
+        tittel: "Stinging air in the stable",
+        tekst:
+          "When urine and manure break down, ammonia is formed. The gas has a sharp smell, makes the air heavy and can irritate the airways and eyes of both animals and people.",
+        bilde: "honer",
+      },
+      {
+        tittel: "A tree out of place",
+        tekst:
+          "Sitka spruce blocks out the light, so the plants that belong here disappear. Insects and birds follow. Among other things, the tree threatens Norway's endangered coastal heathland, and it spreads on its own.",
+        bilde: "sitkagran",
+      },
+    ],
     lesMer: "More about the problem",
   },
   losning: {
-    kicker: "The solution",
-    tittel: ["Bedding", "with", "biochar."],
+    nr: "02",
+    etikett: "The solution",
+    tittel: "Bedding with biochar.",
+    tekst:
+      "We mix biochar made from Sitka spruce with wood shavings. The biochar is meant to work like a sponge in the bedding, capturing what would otherwise smell and evaporate.",
     flis: "Wood shavings",
     biokull: "Biochar",
     resultat: "Sitka bedding",
-    tekst:
-      "We mix biochar made from Sitka spruce with wood shavings. The biochar is meant to work like a sponge in the bedding, capturing what would otherwise smell and evaporate.",
     lesMer: "More about the solution",
     kort: [
       {
@@ -206,14 +236,20 @@ const en: Innhold = {
       },
     ],
   },
+  teknologi: {
+    nr: "03",
+    etikett: "Technology",
+    tittel: "Built on materials science.",
+    tekst:
+      "Pyrolysis, pore structure and surface chemistry. See how a tree becomes a material designed to capture ammonia, layer by layer.",
+    knapp: "Explore the technology",
+    merke: "Pyrolysis · approx. 600 °C",
+  },
   prosess: {
-    kicker: "The process · from tree to soil",
-    tittelA: "From",
-    tittelB: "problem",
-    tittelC: "to resource.",
+    nr: "04",
+    etikett: "The process",
+    tittel: "From problem to resource.",
     ingress: "Four steps from an unwanted spruce to bedding that makes the stable better, and then back to the soil.",
-    scroll: "Scroll →",
-    videoMerke: "approx. 600 °C · almost no O",
     steg: [
       {
         nr: "01",
@@ -232,8 +268,7 @@ const en: Innhold = {
       {
         nr: "03",
         tittel: "Mixed into bedding",
-        tekst:
-          "The biochar is mixed with wood shavings. The result is a bedding, or an additive for regular bedding, for poultry houses and stables.",
+        tekst: "The biochar is mixed with wood shavings. The result is a bedding for poultry houses and stables.",
         bilde: "flis",
       },
       {
@@ -246,8 +281,9 @@ const en: Innhold = {
     ],
   },
   kunder: {
-    kicker: "Who it's for",
-    tittel: ["Made", "for", "the stable."],
+    nr: "05",
+    etikett: "Who it's for",
+    tittel: "Made for the stable.",
     liste: [
       { navn: "Poultry houses", tekst: "Odour and ammonia are a well-known problem in poultry houses." },
       { navn: "Riding schools", tekst: "Lots of horses, lots of bedding and lots of people in the stable every day." },
@@ -256,12 +292,19 @@ const en: Innhold = {
     ],
   },
   kontakt: {
-    kicker: "Contact",
-    tittel: ["Want to try Sitka", "in", "your stable?"],
+    etikett: "Contact",
+    tittel: "Want to try Sitka in your stable?",
     tekst: "Do you have a stable or a poultry house, or would you like to work with us? Send us a message.",
     epostSnart: "Email coming soon",
     sendEpost: "Send email",
-    tilToppen: "Back to top ↑",
+  },
+  bunn: {
+    sider: "Pages",
+    forside: "Home",
+    kontakt: "Contact",
+    sprak: "Language",
+    tilToppen: "Back to top",
+    slagord: "Sustainable bedding with biochar from Sitka spruce.",
   },
   foto: "Photo",
 };

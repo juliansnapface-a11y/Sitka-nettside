@@ -10,6 +10,7 @@ export const sider = {
   forside: { no: "/", en: "/en" },
   problem: { no: "/problem-og-losning", en: "/en/problem-and-solution" },
   baerekraft: { no: "/baerekraft", en: "/en/sustainability" },
+  teknologi: { no: "/teknologi", en: "/en/technology" },
 } as const;
 
 export type Side = keyof typeof sider;
