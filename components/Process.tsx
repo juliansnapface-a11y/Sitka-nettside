@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "motion/react";
+import { useInView } from "motion/react";
 import { innhold } from "./innhold";
 import { bilder, bildeTekst } from "./bilder";
 import { useSprak } from "./Sprak";
 import { Kreditt } from "./Photo";
-import { Etikett, Linjer, Tone, ease } from "./ny/Animasjon";
+import { Etikett, Linjer, Tone } from "./ny/Animasjon";
 
 // Prosessen i fire steg. Til venstre står overskriften fast med en liste som viser hvilket steg du er på.
 export default function Process() {
@@ -31,13 +31,7 @@ export default function Process() {
                   <span className={`font-mono text-[11px] tracking-[0.15em] transition-colors duration-500 ${aktiv === i ? "text-red" : "text-off/30"}`}>
                     {s.nr}
                   </span>
-                  <span className="relative block h-px w-8 bg-off/15">
-                    <motion.span
-                      className="absolute inset-0 origin-left bg-red"
-                      animate={{ scaleX: aktiv === i ? 1 : 0 }}
-                      transition={{ duration: 0.6, ease }}
-                    />
-                  </span>
+                  <span className={`block h-px w-8 ${aktiv === i ? "bg-red" : "bg-off/15"}`} />
                   <span className={`font-tight text-[15px] transition-colors duration-500 ${aktiv === i ? "text-off" : "text-off/35"}`}>
                     {s.tittel}
                   </span>
@@ -83,50 +77,31 @@ export default function Process() {
   );
 }
 
-// Ett steg: forteller lista til venstre når det er midt på skjermen, og åpner bildet når det kommer inn
+// Ett steg: forteller lista til venstre når det er midt på skjermen
 function Steg({ i, onAktiv, children }: { i: number; onAktiv: (i: number) => void; children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const midt = useInView(ref, { margin: "-45% 0px -45% 0px" });
-  const synlig = useInView(ref, { once: true, margin: "-10% 0px" });
   useEffect(() => {
     if (midt) onAktiv(i);
   }, [midt, i, onAktiv]);
   return (
-    <motion.article
-      ref={ref}
-      initial={{ opacity: 0, y: 60 }}
-      animate={synlig ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: 1.2, ease }}
-    >
+    <article ref={ref}>
       {children}
-    </motion.article>
+    </article>
   );
 }
 
-// Pyrolyse-filmen spiller bare mens den er synlig på skjermen
+// Pyrolyse-filmen: står stille til du trykker på play
 function Film() {
-  const video = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {});
-      else v.pause();
-    });
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
   return (
     <video
-      ref={video}
       className="h-full w-full object-cover"
       src="/media/pyrolyse.mp4"
       poster="/media/pyrolyse-poster.jpg"
+      controls
       muted
-      loop
       playsInline
       preload="metadata"
-      aria-hidden
     />
   );
 }

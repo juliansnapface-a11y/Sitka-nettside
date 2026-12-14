@@ -1,10 +1,9 @@
 "use client";
 
-// Porestruktur: du «zoomer» inn i et biokullkorn mens du scroller,
+// Porestruktur: tre tegninger av et biokullkorn i stadig mindre skala,
 // fra kornet (mm) til kanalene etter treets celler (µm) og helt ned til de minste porene (nm).
 
-import { useMemo, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useMemo } from "react";
 import { Etikett } from "../ny/Animasjon";
 import type { TeknologiTekst } from "./tekst";
 
@@ -121,14 +120,7 @@ function Nettverk() {
           <g key={i}>
             <circle cx={p.x} cy={p.y} r={p.r} fill="#050303" stroke="#F4EEEE" strokeOpacity="0.22" />
             {i % 4 === 0 && (
-              <motion.circle
-                cx={p.x + p.r * 0.45}
-                cy={p.y}
-                r={3.2}
-                fill={RED}
-                animate={{ opacity: [0.4, 1, 0.4] }}
-                transition={{ duration: 2.4, repeat: Infinity, delay: (i % 7) * 0.3 }}
-              />
+              <circle cx={p.x + p.r * 0.45} cy={p.y} r={3.2} fill={RED} fillOpacity={0.8} />
             )}
           </g>
         ))}
@@ -138,78 +130,36 @@ function Nettverk() {
   );
 }
 
-function Niva({ z, i, children }: { z: MotionValue<number>; i: number; children: React.ReactNode }) {
-  const scale = useTransform(z, (v) => Math.pow(7, v - i));
-  const opacity = useTransform(z, (v) => {
-    const d = v - i;
-    if (d < -0.55 || d > 0.9) return 0;
-    if (d < -0.05) return (d + 0.55) / 0.5;
-    if (d > 0.45) return 1 - (d - 0.45) / 0.45;
-    return 1;
-  });
-  return (
-    <motion.div style={{ scale, opacity }} className="absolute inset-0 will-change-transform">
-      {children}
-    </motion.div>
-  );
-}
-
+// De tre nivåene vises ved siden av hverandre, fra stort til lite. Ingen zoom eller animasjon.
 export default function Porer({ t }: { t: TeknologiTekst["porer"] }) {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const z = useTransform(scrollYProgress, [0.08, 0.92], [0, 2], { clamp: true });
-  const [aktiv, setAktiv] = useState(0);
-  useMotionValueEvent(z, "change", (v) => {
-    const a = Math.round(v);
-    setAktiv((f) => (f === a ? f : a));
-  });
-
+  const tegninger = [<Korn key="korn" />, <Kanaler key="kanaler" />, <Nettverk key="nettverk" />];
   return (
-    <section ref={ref} id="porer" className="relative h-[340vh] border-t border-off/10 bg-ink" aria-label={t.etikett}>
-      <div className="sticky top-0 h-svh overflow-hidden">
-        <div className="mx-auto grid h-full max-w-[1440px] grid-rows-[auto_1fr] gap-4 px-5 pb-8 pt-20 md:grid-cols-12 md:grid-rows-1 md:gap-10 md:px-10 md:pb-10 md:pt-24">
-          <div className="flex flex-col md:col-span-5 md:justify-center">
+    <section id="porer" className="border-t border-off/10 bg-ink" aria-label={t.etikett}>
+      <div className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-7">
             <Etikett nr={t.nr}>{t.etikett}</Etikett>
-            <h2 className="mt-5 font-tight text-[clamp(2rem,3.6vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em] md:mt-8">{t.tittel}</h2>
-            <p className="mt-5 hidden max-w-md font-tight text-base leading-relaxed text-off/60 md:block">{t.tekst}</p>
-            <ol className="mt-6 space-y-4 md:mt-12 md:space-y-6">
-              {t.nivaer.map((n, i) => (
-                <li key={n.skala} className={`border-l pl-4 transition-colors duration-500 md:pl-5 ${aktiv === i ? "border-red" : "border-off/15"}`}>
-                  <p className={`font-mono text-[11px] uppercase tracking-[0.15em] transition-colors duration-500 ${aktiv === i ? "text-red" : "text-off/30"}`}>
-                    {n.skala} · {n.navn}
-                  </p>
-                  <p
-                    className={`mt-1.5 font-tight text-[14px] leading-relaxed transition-all duration-500 md:text-[15px] ${
-                      aktiv === i ? "text-off/75" : "hidden text-off/30 md:block"
-                    }`}
-                  >
-                    {n.tekst}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <h2 className="mt-8 font-tight text-[clamp(2.2rem,4.8vw,5rem)] font-light leading-[1.04] tracking-[-0.03em]">{t.tittel}</h2>
           </div>
-
-          <div className="relative [container-type:size] md:col-span-6 md:col-start-7" aria-hidden>
-            <div className="absolute left-1/2 top-1/2 aspect-square w-[min(100cqw,100cqh,640px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full">
-              <Niva z={z} i={0}>
-                <Korn />
-              </Niva>
-              <Niva z={z} i={1}>
-                <Kanaler />
-              </Niva>
-              <Niva z={z} i={2}>
-                <Nettverk />
-              </Niva>
-            </div>
-            {/* målestokk */}
-            <div className="absolute right-0 top-0 flex items-center gap-3 font-mono md:bottom-0 md:top-auto text-[11px] tracking-[0.12em] text-off/50">
-              <span className="block h-px w-14 bg-off/50" />
-              {t.nivaer[aktiv].skala}
-            </div>
-          </div>
+          <p className="font-tight text-base leading-relaxed text-off/60 md:col-span-4 md:col-start-9 md:pt-16 md:text-[17px]">{t.tekst}</p>
         </div>
-        <p className="absolute bottom-3 left-5 font-mono text-[10px] uppercase tracking-[0.15em] text-off/30 md:left-10">{t.merknad}</p>
+
+        <ol className="mt-16 grid gap-12 md:mt-24 md:grid-cols-3 md:gap-10">
+          {t.nivaer.map((n, i) => (
+            <li key={n.skala}>
+              <div className="mx-auto aspect-square w-full max-w-[360px] overflow-hidden rounded-full" aria-hidden>
+                {tegninger[i]}
+              </div>
+              <div className="mt-8 border-l border-red pl-4 md:pl-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-red">
+                  {n.skala} · {n.navn}
+                </p>
+                <p className="mt-1.5 font-tight text-[15px] leading-relaxed text-off/70">{n.tekst}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-12 font-mono text-[10px] uppercase tracking-[0.15em] text-off/30">{t.merknad}</p>
       </div>
     </section>
   );

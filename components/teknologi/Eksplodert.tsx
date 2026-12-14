@@ -1,24 +1,18 @@
 "use client";
 /* eslint-disable react-hooks/immutability -- three.js-objekter endres med vilje i hver frame */
 
-// «Eksplodert» 3D-tegning av materialet: fem skiver ligger først samlet som én,
-// og glir fra hverandre mens du scroller. Skiva du leser om lyser opp, de andre blir svake.
+// «Eksplodert» 3D-tegning av materialet: fem skiver som ligger litt fra hverandre.
+// Står helt stille (ingen animasjon), med forklaring av hvert lag ved siden av.
 
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, type MotionValue } from "motion/react";
 import { ringPoints } from "../rings";
-import { Etikett, ease } from "../ny/Animasjon";
+import { Etikett } from "../ny/Animasjon";
 import type { TeknologiTekst } from "./tekst";
 
 const RED = "#E0201A";
 const ANTALL = 5;
-
-// Når på scrollen ting skjer (0 = toppen av seksjonen, 1 = bunnen)
-const EKSPLODER_FRA = 0.06;
-const EKSPLODER_TIL = 0.28;
-const LAG_FRA = 0.26;
 
 function rand(seed: number) {
   let s = seed;
@@ -26,11 +20,6 @@ function rand(seed: number) {
     s = (s * 16807) % 2147483647;
     return (s - 1) / 2147483646;
   };
-}
-
-function aktivtLag(p: number) {
-  if (p < LAG_FRA) return -1;
-  return Math.min(ANTALL - 1, Math.floor(((p - LAG_FRA) / (1 - LAG_FRA)) * ANTALL));
 }
 
 // ---------- Teksturer for toppen av hver skive (tegnes på et lerret) ----------
@@ -174,7 +163,7 @@ function lagTeksturer() {
 
 // ---------- 3D-scenen ----------
 
-function Stabel({ progress }: { progress: MotionValue<number> }) {
+function Stabel() {
   const gruppe = useRef<THREE.Group>(null);
   const lag = useRef<(THREE.Group | null)[]>([]);
   const { viewport } = useThree();
@@ -215,36 +204,29 @@ function Stabel({ progress }: { progress: MotionValue<number> }) {
 
   const liten = viewport.width < 6;
 
-  useFrame((state, dt) => {
-    const p = progress.get();
-    const t = state.clock.elapsedTime;
-    const ut = THREE.MathUtils.smoothstep(p, EKSPLODER_FRA, EKSPLODER_TIL);
-    const aktiv = aktivtLag(p);
+  // Står stille: skivene ligger litt fra hverandre i én fast vinkel
+  useFrame(() => {
     const g = gruppe.current;
     if (!g) return;
 
     g.scale.setScalar(liten ? Math.min(0.72, viewport.width * 0.19) : 0.9);
     g.position.y = liten ? 0.05 : 0;
-    g.rotation.x = 0.62 - ut * 0.12 + Math.sin(t * 0.3) * 0.02;
-    g.rotation.y = t * 0.1 + p * 1.6;
+    g.rotation.x = 0.5;
+    g.rotation.y = 0.6;
 
-    const avstand = 0.15 + ut * (liten ? 0.78 : 0.62);
-    (akse.material as THREE.LineDashedMaterial).opacity = ut * 0.35;
+    const avstand = 0.15 + (liten ? 0.78 : 0.62);
+    (akse.material as THREE.LineDashedMaterial).opacity = 0.35;
 
     lag.current.forEach((l, i) => {
       if (!l) return;
-      l.position.y = THREE.MathUtils.damp(l.position.y, (2 - i) * avstand, 6, dt);
-      // aktiv skive skyves litt ut og lyser, de andre blir svake
-      const erAktiv = aktiv === i;
-      l.position.x = THREE.MathUtils.damp(l.position.x, erAktiv ? (liten ? 0 : -0.25) : 0, 4, dt);
-      const mal = aktiv < 0 || erAktiv ? 1 : 0.16;
+      l.position.set(0, (2 - i) * avstand, 0);
       materialer[i].forEach((m) => {
-        m.opacity = THREE.MathUtils.damp(m.opacity, mal, 5, dt);
-        m.depthWrite = m.opacity > 0.9;
+        m.opacity = 1;
+        m.depthWrite = true;
       });
-      kanter[i].opacity = THREE.MathUtils.damp(kanter[i].opacity, erAktiv ? 1 : 0, 5, dt);
+      kanter[i].opacity = 0;
     });
-    materialer[1][1].emissiveIntensity = 0.75 + Math.sin(t * 2) * 0.2;
+    materialer[1][1].emissiveIntensity = 0.75;
   });
 
   return (
@@ -305,110 +287,57 @@ function Reserve({ aktiv }: { aktiv: number }) {
 }
 
 export default function Eksplodert({ t }: { t: TeknologiTekst["anatomi"] }) {
-  const ref = useRef<HTMLElement>(null);
-  const lerretRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const [aktiv, setAktiv] = useState(-1);
   const [webgl, setWebgl] = useState(true);
-  const [synlig, setSynlig] = useState(false);
-
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const a = aktivtLag(p);
-    setAktiv((f) => (f === a ? f : a));
-  });
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setWebgl(harWebGL());
-    if (!lerretRef.current) return;
-    const io = new IntersectionObserver(([e]) => setSynlig(e.isIntersecting), { rootMargin: "100px" });
-    io.observe(lerretRef.current);
-    return () => io.disconnect();
   }, []);
 
-  const lagInfo = aktiv >= 0 ? t.lag[aktiv] : null;
-
   return (
-    <section ref={ref} id="anatomi" className="relative h-[560vh] border-t border-off/10 bg-ink" aria-label={t.etikett}>
-      <div className="sticky top-0 h-svh overflow-hidden">
-        <div className="mx-auto grid h-full max-w-[1440px] grid-rows-[1fr_auto] px-5 pb-8 pt-20 md:grid-cols-12 md:grid-rows-1 md:gap-10 md:px-10 md:pb-10 md:pt-24">
-          {/* tekst */}
-          <div className="relative z-10 order-2 flex flex-col justify-end md:order-1 md:col-span-4 md:justify-center">
-            <div className="flex items-center justify-between">
-              <Etikett nr={t.nr}>{t.etikett}</Etikett>
-              <a href="#pyrolyse" className="font-mono text-[10px] uppercase tracking-[0.18em] text-off/35 transition-colors hover:text-off">
-                {t.hopp} ↓
-              </a>
-            </div>
-            <h2 className="mt-5 font-tight text-[clamp(2rem,3.6vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em] md:mt-8">{t.tittel}</h2>
+    <section id="anatomi" className="border-t border-off/10 bg-ink" aria-label={t.etikett}>
+      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-28 md:grid-cols-12 md:gap-10 md:px-10 md:py-40">
+        {/* tekst */}
+        <div className="md:col-span-5">
+          <Etikett nr={t.nr}>{t.etikett}</Etikett>
+          <h2 className="mt-8 font-tight text-[clamp(2rem,3.6vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em]">{t.tittel}</h2>
+          <p className="mt-6 font-tight text-[15px] leading-relaxed text-off/60 md:text-base">{t.ingress}</p>
 
-            <ol className="mt-5 grid grid-cols-5 gap-2 md:mt-10 md:block md:space-y-0.5">
-              {t.lag.map((l, i) => (
-                <li key={l.nr} className="md:flex md:items-center md:gap-4 md:py-1.5">
-                  <span className={`block h-px w-full transition-colors duration-500 md:hidden ${aktiv === i ? "bg-red" : "bg-off/20"}`} />
-                  <span className={`mt-2 block font-mono text-[10px] tracking-[0.15em] transition-colors duration-500 md:mt-0 md:text-[11px] ${aktiv === i ? "text-red" : "text-off/30"}`}>
-                    {l.nr}
-                  </span>
-                  <span className={`hidden font-tight text-[15px] transition-colors duration-500 md:block ${aktiv === i ? "text-off" : "text-off/35"}`}>
-                    {l.navn}
-                  </span>
-                </li>
-              ))}
-            </ol>
-
-            <div className="relative mt-5 min-h-[9.5rem] md:mt-10 md:min-h-[13rem]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={aktiv}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.45, ease }}
-                >
-                  {lagInfo ? (
-                    <>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-red">
-                        {lagInfo.nr} · {lagInfo.navn}
-                      </p>
-                      <h3 className="mt-3 font-tight text-2xl font-light tracking-[-0.02em] md:text-3xl">{lagInfo.tittel}</h3>
-                      <p className="mt-3 font-tight text-[14px] leading-relaxed text-off/60 md:text-[15px]">{lagInfo.tekst}</p>
-                    </>
-                  ) : (
-                    <p className="font-tight text-[15px] leading-relaxed text-off/60 md:text-base">{t.ingress}</p>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* 3D */}
-          <div ref={lerretRef} className="relative order-1 -mx-5 md:order-2 md:col-span-8 md:mx-0" aria-hidden>
-            {webgl ? (
-              <Feilgrense reserve={<Reserve aktiv={aktiv} />}>
-                <Canvas
-                  frameloop={synlig ? "always" : "never"}
-                  dpr={[1, 2]}
-                  camera={{ position: [0, 0.4, 9], fov: 32 }}
-                  gl={{ antialias: true, alpha: true }}
-                  onCreated={({ gl }) => {
-                    gl.toneMapping = THREE.ACESFilmicToneMapping;
-                  }}
-                >
-                  <ambientLight intensity={0.7} />
-                  <directionalLight position={[-3, 6, 5]} intensity={2.4} color="#fff3ec" />
-                  <pointLight position={[2.5, -2, 2]} intensity={18} color={RED} />
-                  <Stabel progress={scrollYProgress} />
-                </Canvas>
-              </Feilgrense>
-            ) : (
-              <Reserve aktiv={aktiv} />
-            )}
-          </div>
+          <ol className="mt-10 space-y-8">
+            {t.lag.map((l) => (
+              <li key={l.nr} className="border-t border-off/12 pt-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-red">
+                  {l.nr} · {l.navn}
+                </p>
+                <h3 className="mt-3 font-tight text-2xl font-light tracking-[-0.02em]">{l.tittel}</h3>
+                <p className="mt-3 font-tight text-[15px] leading-relaxed text-off/60">{l.tekst}</p>
+              </li>
+            ))}
+          </ol>
         </div>
 
-        {/* fremdrift nederst */}
-        <div className="absolute inset-x-0 bottom-0 h-px bg-off/10">
-          <motion.div className="h-full origin-left bg-red" style={{ scaleX: scrollYProgress }} />
+        {/* 3D-tegning av de fem lagene (står stille) */}
+        <div className="relative -mx-5 h-[70svh] min-h-[420px] md:col-span-7 md:mx-0 md:h-[80svh]" aria-hidden>
+          {webgl ? (
+            <Feilgrense reserve={<Reserve aktiv={-1} />}>
+              <Canvas
+                frameloop="demand"
+                dpr={[1, 2]}
+                camera={{ position: [0, 0.4, 9], fov: 32 }}
+                gl={{ antialias: true, alpha: true }}
+                onCreated={({ gl }) => {
+                  gl.toneMapping = THREE.ACESFilmicToneMapping;
+                }}
+              >
+                <ambientLight intensity={0.7} />
+                <directionalLight position={[-3, 6, 5]} intensity={2.4} color="#fff3ec" />
+                <pointLight position={[2.5, -2, 2]} intensity={18} color={RED} />
+                <Stabel />
+              </Canvas>
+            </Feilgrense>
+          ) : (
+            <Reserve aktiv={-1} />
+          )}
         </div>
       </div>
     </section>

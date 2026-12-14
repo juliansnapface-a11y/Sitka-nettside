@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Inter_Tight, Instrument_Serif, Oswald } from "next/font/google";
 import "./globals.css";
 import StrukturertData from "@/components/StrukturertData";
+import IngenAnimasjon from "@/components/IngenAnimasjon";
 import { nettstedUrl, nettstedNavn, forsideTittel, forsideBeskrivelse, sokeord, googleVerifisering } from "@/lib/nettsted";
 
 const oswald = Oswald({
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="nb" className={`${oswald.variable} ${inter.variable} ${tight.variable} ${mono.variable} ${serif.variable} antialiased`}>
       <body>
         <StrukturertData />
+        <IngenAnimasjon />
         {children}
       </body>
     </html>

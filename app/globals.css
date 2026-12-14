@@ -50,3 +50,16 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: clip;
 }
+
+/* Ingen animasjoner på nettsiden: alt står stille.
+   Farger kan fortsatt endre seg når du holder musa over en lenke, men uten overgang. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html {
+  scroll-behavior: auto;
+}

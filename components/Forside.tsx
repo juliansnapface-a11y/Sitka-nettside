@@ -1,5 +1,3 @@
-import SmoothScroll from "@/components/SmoothScroll";
-import Preloader from "@/components/Preloader";
 import Toppmeny from "@/components/ny/Toppmeny";
 import Bunn from "@/components/ny/Bunn";
 import Hero from "@/components/Hero";
@@ -18,8 +16,6 @@ import type { Sprak } from "@/lib/sprak";
 export default function Forside({ lang }: { lang: Sprak }) {
   return (
     <SprakProvider lang={lang}>
-      <SmoothScroll />
-      <Preloader />
       <Toppmeny lang={lang} side="forside" />
       <main>
         <Hero />

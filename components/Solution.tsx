@@ -52,13 +52,13 @@ export default function Solution() {
             <div key={k.nr} className="relative pt-8">
               <motion.span
                 className="absolute left-0 top-0 block h-px w-full origin-left bg-off/20"
-                initial={{ scaleX: 0 }}
+                initial={false}
                 animate={radSynlig ? { scaleX: 1 } : undefined}
                 transition={{ duration: 1.4, delay: i * 0.15, ease }}
               />
               <motion.span
                 className="absolute left-0 top-0 block h-px w-12 origin-left bg-red"
-                initial={{ scaleX: 0 }}
+                initial={false}
                 animate={radSynlig ? { scaleX: 1 } : undefined}
                 transition={{ duration: 1, delay: 0.4 + i * 0.15, ease }}
               />

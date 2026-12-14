@@ -1,10 +1,8 @@
 "use client";
 
-// Pyrolyse: en kurve som tegnes mens du scroller. Den viser hvor mye fast masse som er igjen
+// Pyrolyse: en kurve (står stille). Den viser hvor mye fast masse som er igjen
 // når veden varmes opp, og hvilke trinn den går gjennom. Illustrasjon, ikke måledata.
 
-import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { Etikett, Linjer, Tone } from "../ny/Animasjon";
 import type { TeknologiTekst } from "./tekst";
 
@@ -41,17 +39,7 @@ const sti = glattSti(forlop);
 const soneGrenser = [0, 200, 300, 500, 700];
 
 export default function Pyrolyse({ t }: { t: TeknologiTekst["pyrolyse"] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 45%"] });
-  const tegnet = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const markor = useTransform(scrollYProgress, [0.82, 0.95], [0, 1]);
-  const [sone, setSone] = useState(-1);
-
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const T = p * 700;
-    const s = p <= 0.01 ? -1 : soneGrenser.findIndex((g, i) => i > 0 && T <= g) - 1;
-    setSone((f) => (f === s ? f : Math.max(-1, s)));
-  });
+  const sone: number = -1;
 
   return (
     <section id="pyrolyse" className="border-t border-off/10 bg-ink">
@@ -68,7 +56,7 @@ export default function Pyrolyse({ t }: { t: TeknologiTekst["pyrolyse"] }) {
           </Tone>
         </div>
 
-        <div ref={ref} className="mt-16 md:mt-24">
+        <div className="mt-16 md:mt-24">
           <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:overflow-visible md:px-0">
             <svg viewBox="0 0 1000 440" className="w-[760px] max-w-none md:w-full" role="img" aria-label={`${t.akseY} / ${t.akseX}. ${t.merknad}`}>
               {/* temperatursoner */}
@@ -117,18 +105,18 @@ export default function Pyrolyse({ t }: { t: TeknologiTekst["pyrolyse"] }) {
                 ↑ {t.akseY}
               </text>
 
-              {/* kurven tegnes mens du scroller */}
-              <motion.path d={sti} fill="none" stroke="#F4EEEE" strokeWidth="2" strokeLinecap="round" style={{ pathLength: tegnet }} />
+              {/* kurven (ferdig tegnet, står stille) */}
+              <path d={sti} fill="none" stroke="#F4EEEE" strokeWidth="2" strokeLinecap="round" />
 
               {/* markør ved ca. 600 °C */}
-              <motion.g style={{ opacity: markor }}>
+              <g>
                 <line x1={xT(600)} x2={xT(600)} y1={Y0 + 34} y2={Y1} stroke={RED} strokeDasharray="3 5" />
                 <circle cx={xT(600)} cy={yM(18.5)} r="6" fill={RED} />
                 <circle cx={xT(600)} cy={yM(18.5)} r="14" fill="none" stroke={RED} strokeOpacity="0.5" />
                 <text x={xT(600) - 10} y={yM(18.5) - 26} textAnchor="end" fontSize="12" letterSpacing="1.5" fill={RED} style={{ fontFamily: "var(--font-plex-mono)", textTransform: "uppercase" }}>
                   {t.markor}
                 </text>
-              </motion.g>
+              </g>
             </svg>
           </div>
           <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.15em] text-off/35">{t.merknad}</p>
