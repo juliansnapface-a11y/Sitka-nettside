@@ -1,26 +1,27 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import { innhold } from "./innhold";
 import { useSprak } from "./Sprak";
+import { bilder, bildeTekst } from "./bilder";
+import { Kreditt } from "./Photo";
 import { Knapp, Linjer, Tone } from "./ny/Animasjon";
 import { sider } from "@/lib/sprak";
 
-// 3D-skiva lastes bare i nettleseren
-const RingScene = dynamic(() => import("./RingScene"), { ssr: false });
-
-// Toppen av forsiden: svart og rolig, med den røde årring-skiva (står stille) og en stor, lett overskrift
+// Toppen av forsiden: et stort, stillestående bilde av sitkagranskog med en stor, lett overskrift oppå.
+// Vil du bytte bilde? Endre «bilder.sitkagran» under til et annet bilde fra components/bilder.ts
 export default function Hero() {
   const lang = useSprak();
   const t = innhold[lang].hero;
+  const b = bilder.sitkagran;
 
   return (
     <section id="top" className="relative h-svh min-h-[640px] w-full overflow-hidden bg-ink">
-      <div className="absolute inset-0">
-        <RingScene />
-      </div>
-      {/* mørkere nederst, så teksten er lett å lese */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent md:via-transparent" />
+      <Image src={b.src} alt={bildeTekst(b, lang).alt} fill priority sizes="100vw" className="object-cover" />
+      {/* mørkere nederst og øverst, så teksten og menyen er lette å lese */}
+      <div className="pointer-events-none absolute inset-0 bg-ink/35" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/90 to-transparent" />
 
       <div
         className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-end px-5 pb-24 md:px-10 md:pb-28"
@@ -46,6 +47,10 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* fotograf og lisens (lisensen krever at det vises) */}
+      <p className="absolute bottom-4 left-5 right-5 z-10 text-right font-mono text-[10px] uppercase tracking-[0.12em] text-off/40 md:right-10">
+        <Kreditt b={b} />
+      </p>
     </section>
   );
 }
