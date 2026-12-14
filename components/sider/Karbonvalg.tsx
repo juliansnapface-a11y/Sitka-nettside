@@ -4,7 +4,7 @@
 // Prikkene er karbon. De starter i treet og flytter seg til lufta eller ned i jorda.
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 
 export type KarbonValg = { id: string; navn: string; tid: string; tekst: string; lagret: number };
 
@@ -27,7 +27,7 @@ function mal(id: string, i: number) {
 
 export default function Karbonvalg({ valg, hint, skala }: { valg: KarbonValg[]; hint: string; skala: string }) {
   const [aktiv, setAktiv] = useState(valg.length - 1);
-  const rolig = useReducedMotion();
+  const rolig = true; // ingen animasjon på nettsiden
   const v = valg[aktiv];
 
   return (
@@ -73,7 +73,7 @@ export default function Karbonvalg({ valg, hint, skala }: { valg: KarbonValg[]; 
                   key={i}
                   r={5}
                   fill={m.y > 185 ? RED : OFF}
-                  initial={{ cx: p.x, cy: p.y, opacity: 0.9 }}
+                  initial={false}
                   animate={{ cx: m.x, cy: m.y, opacity: m.y > 185 ? 1 : 0.45 }}
                   transition={rolig ? { duration: 0 } : { duration: v.id === "ratne" ? 2.4 : 1.4, delay: i * 0.04, ease }}
                 />
@@ -86,7 +86,7 @@ export default function Karbonvalg({ valg, hint, skala }: { valg: KarbonValg[]; 
           <AnimatePresence mode="wait">
             <motion.div
               key={v.id}
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.35 }}
@@ -97,7 +97,7 @@ export default function Karbonvalg({ valg, hint, skala }: { valg: KarbonValg[]; 
               <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-off/10">
                 <motion.div
                   className="h-full rounded-full bg-red"
-                  initial={{ width: 0 }}
+                  initial={false}
                   animate={{ width: `${v.lagret}%` }}
                   transition={{ duration: 1, ease }}
                 />

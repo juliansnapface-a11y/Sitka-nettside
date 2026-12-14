@@ -39,7 +39,7 @@ const no = {
     spill: "Start bevegelse",
     scroll: "Scroll",
   },
-  // Den store teksten som lyser opp ord for ord når du scroller
+  // Den store teksten rett under toppen
   intro:
     "Sitkagran er et fremmed treslag som tar over norsk natur. Vi gjør det om til biokull, et porøst karbonmateriale som skal binde lukt, fukt og ammoniakk i stallen. Når strøet er brukt, går karbonet tilbake til jorda.",
   problem: {

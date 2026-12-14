@@ -3,9 +3,8 @@
 // Teknologisiden: hvordan Sitka-strø virker, forklart på et mer avansert nivå.
 // Teksten ligger i components/teknologi/tekst.ts
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useScroll, useTransform } from "motion/react";
-import SmoothScroll from "../SmoothScroll";
+import { useRef } from "react";
+import { motion, useInView } from "motion/react";
 import Toppmeny from "../ny/Toppmeny";
 import Bunn from "../ny/Bunn";
 import { Etikett, Knapp, Linjer, ScrollOrd, Tone, ease } from "../ny/Animasjon";
@@ -19,44 +18,19 @@ import { teknologiTekst, type TeknologiTekst } from "./tekst";
 import type { Sprak } from "@/lib/sprak";
 
 function Topp({ t }: { t: TeknologiTekst["hero"] }) {
-  const [klar, setKlar] = useState(false);
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setKlar(true), []);
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-
   return (
-    <section id="top" ref={ref} className="relative h-svh min-h-[640px] overflow-hidden bg-ink">
+    <section id="top" className="relative h-svh min-h-[640px] overflow-hidden bg-ink">
       <div className="absolute inset-0">
         <Partikler />
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
-      <motion.div style={{ y, opacity: fade }} className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-end px-5 pb-24 md:px-10 md:pb-28">
-        <Tone play={klar} delay={0.1} y={10}>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-off/55">{t.etikett}</p>
-        </Tone>
+      <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-end px-5 pb-24 md:px-10 md:pb-28">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-off/55">{t.etikett}</p>
         <h1 className="mt-5 max-w-5xl font-tight text-[clamp(2.6rem,6.4vw,6.75rem)] font-light leading-[1] tracking-[-0.035em]">
-          <Linjer linjer={t.tittel} play={klar} delay={0.2} farger={["text-off", "text-off/45"]} />
+          <Linjer linjer={t.tittel} farger={["text-off", "text-off/45"]} />
         </h1>
-        <Tone play={klar} delay={0.7} className="mt-7">
-          <p className="max-w-md font-tight text-base leading-relaxed text-off/65 md:text-[17px]">{t.ingress}</p>
-        </Tone>
-      </motion.div>
-      <a
-        href="#intro"
-        className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-off/45 transition-colors hover:text-off md:bottom-8"
-      >
-        {t.scroll}
-        <span className="relative block h-8 w-px overflow-hidden bg-off/15">
-          <motion.span
-            className="absolute left-0 top-0 block h-3 w-px bg-red"
-            animate={{ y: ["-100%", "270%"] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </span>
-      </a>
+        <p className="mt-7 max-w-md font-tight text-base leading-relaxed text-off/65 md:text-[17px]">{t.ingress}</p>
+      </div>
     </section>
   );
 }
@@ -82,14 +56,14 @@ function Karbon({ t }: { t: TeknologiTekst["karbon"] }) {
           <span className="absolute left-[5px] top-2 hidden h-px w-[calc(100%-10px)] bg-off/12 md:block" />
           <motion.span
             className="absolute left-[5px] top-2 hidden h-px w-[calc(100%-10px)] origin-left bg-red md:block"
-            initial={{ scaleX: 0 }}
+            initial={false}
             animate={synlig ? { scaleX: 1 } : undefined}
             transition={{ duration: 2.4, ease }}
           />
           <span className="absolute bottom-2 left-[5px] top-2 w-px bg-off/12 md:hidden" />
           <motion.span
             className="absolute bottom-2 left-[5px] top-2 w-px origin-top bg-red md:hidden"
-            initial={{ scaleY: 0 }}
+            initial={false}
             animate={synlig ? { scaleY: 1 } : undefined}
             transition={{ duration: 2.4, ease }}
           />
@@ -97,7 +71,7 @@ function Karbon({ t }: { t: TeknologiTekst["karbon"] }) {
             <motion.li
               key={f.navn}
               className="relative pl-8 md:pl-0 md:pr-6 md:pt-10"
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               animate={synlig ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.8, delay: 0.3 + i * 0.4, ease }}
             >
@@ -134,7 +108,7 @@ function Spesifikasjoner({ t }: { t: TeknologiTekst["spesifikasjoner"] }) {
             <motion.div
               key={r.navn}
               className="grid gap-2 border-t border-off/12 py-5 sm:grid-cols-3 sm:gap-6"
-              initial={{ opacity: 0, x: -12 }}
+              initial={false}
               animate={synlig ? { opacity: 1, x: 0 } : undefined}
               transition={{ duration: 0.8, delay: i * 0.06, ease }}
             >
@@ -183,7 +157,6 @@ export default function TeknologiSide({ lang }: { lang: Sprak }) {
   const t = teknologiTekst[lang];
   return (
     <>
-      <SmoothScroll />
       <Toppmeny lang={lang} side="teknologi" />
       <main>
         <Topp t={t.hero} />

@@ -24,11 +24,10 @@ export default function Customers() {
             <motion.li
               key={k.navn}
               className="group relative grid gap-3 border-t border-off/12 py-8 md:grid-cols-12 md:items-baseline md:gap-10 md:py-10"
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               animate={synlig ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 1, delay: i * 0.1, ease }}
             >
-              <span className="absolute left-0 top-[-1px] block h-px w-0 bg-red transition-[width] duration-700 group-hover:w-full" />
               <span className="font-mono text-[11px] tracking-[0.18em] text-off/35 transition-colors group-hover:text-red md:col-span-1">0{i + 1}</span>
               <h3 className="font-tight text-3xl font-light tracking-[-0.02em] md:col-span-5 md:text-5xl">{k.navn}</h3>
               <p className="font-tight text-base leading-relaxed text-off/55 md:col-span-5 md:col-start-8 md:text-[17px]">{k.tekst}</p>

@@ -4,7 +4,7 @@
 // Man kan også trykke på et steg for å lese om det.
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 
 export type KretslopSteg = { tittel: string; tekst: string };
 
@@ -16,7 +16,7 @@ export default function Kretslop({ steg, hint }: { steg: KretslopSteg[]; hint: s
   const [rort, setRort] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const synlig = useInView(ref, { margin: "-10% 0px" });
-  const rolig = useReducedMotion();
+  const rolig = true; // ingen animasjon på nettsiden
   const n = steg.length;
 
   useEffect(() => {
@@ -114,7 +114,7 @@ export default function Kretslop({ steg, hint }: { steg: KretslopSteg[]; hint: s
                 <motion.p
                   key={aktiv}
                   className="font-display text-2xl font-bold uppercase leading-tight text-off"
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={false}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.35 }}

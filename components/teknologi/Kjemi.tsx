@@ -4,7 +4,7 @@
 // der ammonium (rødt) driver ned i en pore og setter seg fast på overflaten.
 
 import { useMemo } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { Etikett, Linjer, Tone } from "../ny/Animasjon";
 import type { TeknologiTekst } from "./tekst";
 
@@ -17,7 +17,7 @@ const plasser: [number, number][] = [
 const pore = "M0 140 L170 140 C200 140 205 170 205 200 C205 270 250 318 300 318 C350 318 395 270 395 200 C395 170 400 140 430 140 L600 140 L600 360 L0 360 Z";
 
 function Figur({ t }: { t: TeknologiTekst["kjemi"]["figur"] }) {
-  const rolig = useReducedMotion();
+  const rolig = true; // ingen animasjon på nettsiden
   const molekyler = useMemo(
     () =>
       plasser.map(([x, y], i) => ({
@@ -54,7 +54,7 @@ function Figur({ t }: { t: TeknologiTekst["kjemi"]["figur"] }) {
       {molekyler.map((m, i) => (
         <motion.g
           key={i}
-          initial={{ x: m.fra[0], y: m.fra[1], opacity: 0 }}
+          initial={false}
           animate={
             rolig
               ? { x: m.til[0], y: m.til[1], opacity: 1 }

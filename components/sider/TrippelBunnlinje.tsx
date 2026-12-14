@@ -4,7 +4,7 @@
 // Hver ring er tegnet som årringer, som i logoen. Trykk på en ring for å lese mer.
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 
 export type Soyle = { id: string; navn: string; kort: string; punkter: { tittel: string; tekst: string }[] };
 export type TrippelTekst = {
@@ -32,7 +32,7 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
   const [rort, setRort] = useState(false); // har brukeren trykket selv?
   const ref = useRef<HTMLDivElement>(null);
   const synlig = useInView(ref, { once: true, margin: "-15% 0px" });
-  const roligBevegelse = useReducedMotion();
+  const roligBevegelse = true; // ingen animasjon på nettsiden
 
   // Går av seg selv gjennom ringene til brukeren tar over
   useEffect(() => {
@@ -89,7 +89,7 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
                   cy={r.cy}
                   r={R}
                   fill={r.farge}
-                  initial={{ fillOpacity: 0 }}
+                  initial={false}
                   animate={{ fillOpacity: synlig ? (erAktiv ? 0.3 : 0.12) : 0 }}
                   transition={{ duration: 0.8 }}
                 />
@@ -104,7 +104,7 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
                     stroke={r.farge}
                     strokeWidth={j === 0 ? 4 : 2}
                     strokeOpacity={j === 0 ? 1 : 0.55}
-                    initial={{ pathLength: 0 }}
+                    initial={false}
                     animate={{ pathLength: synlig ? 1 : 0 }}
                     transition={{ duration: 1.6, delay: 0.2 + i * 0.25 + j * 0.12, ease }}
                   />
@@ -212,7 +212,7 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
           <AnimatePresence mode="wait">
             <motion.div
               key={aktiv}
-              initial={{ opacity: 0, y: 24 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.45, ease }}
@@ -227,7 +227,7 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
                     <motion.li
                       key={p.tittel}
                       className="border-l-2 border-red/60 pl-4"
-                      initial={{ opacity: 0, x: -12 }}
+                      initial={false}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.1 + k * 0.07, duration: 0.4 }}
                     >

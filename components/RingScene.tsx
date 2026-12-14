@@ -4,7 +4,7 @@
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { LOADED_EVENT, ringPoints } from "./rings";
+import { ringPoints } from "./rings";
 
 const RED = "#E0201A";
 
@@ -94,24 +94,10 @@ function makeBarkTexture() {
   return tex;
 }
 
-function useLoaded() {
-  const [loaded, setLoaded] = useState(
-    () => typeof window !== "undefined" && !!(window as unknown as { __sitkaLoaded?: boolean }).__sitkaLoaded,
-  );
-  useEffect(() => {
-    const on = () => setLoaded(true);
-    window.addEventListener(LOADED_EVENT, on);
-    return () => window.removeEventListener(LOADED_EVENT, on);
-  }, []);
-  return loaded;
-}
-
 function Disc() {
   const group = useRef<THREE.Group>(null);
   const disc = useRef<THREE.Mesh>(null);
   const halo = useRef<THREE.Mesh>(null);
-  const loaded = useLoaded();
-  const intro = useRef(0);
   const { viewport } = useThree();
 
   const { mats, haloTex } = useMemo(() => {
@@ -148,19 +134,18 @@ function Disc() {
   const small = viewport.width < 6;
   const smallScale = THREE.MathUtils.clamp(viewport.width * 0.29, 0.5, 0.95);
 
-  // Skiven er bare bakgrunn: den snurrer rolig av seg selv og reagerer ikke på mus eller scrolling
-  useFrame((state, dt) => {
+  // Skiven står helt stille i én fast vinkel (ingen animasjon)
+  useFrame(() => {
     if (!group.current || !disc.current) return;
-    const t = state.clock.elapsedTime;
-    intro.current = THREE.MathUtils.damp(intro.current, loaded ? 1 : 0, 1.6, dt);
-    const k = intro.current;
+    const t = 0;
+    const k = 1;
 
     const baseScale = (small ? smallScale : 1.1) * (0.2 + 0.8 * k);
     group.current.scale.setScalar(baseScale);
     group.current.position.set(small ? 0 : 1.5, (small ? 0.16 * viewport.height : 0) + Math.sin(t * 0.5) * 0.06, 0);
 
     group.current.rotation.x = 0.25 + Math.sin(t * 0.3) * 0.05;
-    group.current.rotation.y = t * 0.18 + (1 - k) * 4;
+    group.current.rotation.y = 0.6;
     group.current.rotation.z = Math.sin(t * 0.25) * 0.06;
 
     // Røde glør pulserer svakt
@@ -189,7 +174,7 @@ function Disc() {
   );
 }
 
-// Biokull-korn som svever i bane rundt skiven
+// Biokull-korn rundt skiven
 function Granules({ count = 260 }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const data = useMemo(() => {
@@ -220,9 +205,10 @@ function Granules({ count = 260 }) {
     mesh.current.instanceColor!.needsUpdate = true;
   }, [data]);
 
-  useFrame((state) => {
+  // Kornene ligger stille rundt skiva
+  useFrame(() => {
     if (!mesh.current) return;
-    const t = state.clock.elapsedTime;
+    const t = 0;
     data.forEach((d, i) => {
       const a = d.a + t * d.speed;
       dummy.position.set(Math.cos(a) * d.r, d.y + Math.sin(t * 0.7 + i) * 0.08, Math.sin(a) * d.r * 0.55);
@@ -251,14 +237,14 @@ function hasWebGL() {
   }
 }
 
-// Vises hvis nettleseren ikke støtter 3D: logoen som snurrer sakte
+// Vises hvis nettleseren ikke støtter 3D: logoen
 function Fallback() {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src="/media/sitka-ikon.svg"
       alt=""
-      className="absolute left-1/2 top-[60%] w-[70vmin] max-w-[560px] -translate-x-1/2 -translate-y-1/2 animate-[spin_60s_linear_infinite] md:left-[70%] md:top-1/2"
+      className="absolute left-1/2 top-[60%] w-[70vmin] max-w-[560px] -translate-x-1/2 -translate-y-1/2 md:left-[70%] md:top-1/2"
     />
   );
 }
@@ -273,26 +259,16 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
-// pause: stopper bevegelsen (knappen «Pause bevegelse» øverst på forsiden)
-export default function RingScene({ pause = false }: { pause?: boolean }) {
-  const wrap = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(true);
+// 3D-skiva tegnes én gang og står stille (frameloop="demand" = tegn bare når noe endrer seg, f.eks. vindusstørrelsen)
+export default function RingScene() {
   const [webgl] = useState(hasWebGL);
 
-  // Stopper 3D-tegningen når helten er ute av syne (sparer batteri)
-  useEffect(() => {
-    if (!wrap.current) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
-    io.observe(wrap.current);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <div ref={wrap} className="pointer-events-none absolute inset-0 opacity-90">
+    <div className="pointer-events-none absolute inset-0 opacity-90">
       {webgl ? (
         <Boundary>
           <Canvas
-            frameloop={visible && !pause ? "always" : "never"}
+            frameloop="demand"
             dpr={[1, 2]}
             camera={{ position: [0, 0, 7], fov: 35 }}
             gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
