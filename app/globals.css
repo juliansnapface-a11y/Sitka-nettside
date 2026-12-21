@@ -41,20 +41,22 @@ body {
   color: var(--off);
 }
 
-/* Lenis (myk scrolling) */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-
+/* Zoomet litt ut på PC (desember 2026): alt som er målt i rem blir mindre */
 @media (min-width: 768px) {
   html {
-    font-size: 87.5%;
+    font-size: 81.25%;
   }
+}
+
+/* Ingen animasjoner på nettsiden: alt står stille.
+   Farger kan fortsatt endre seg når du holder musa over en lenke, men uten overgang. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html {
+  scroll-behavior: auto;
 }

@@ -59,7 +59,8 @@ export default function Partikler({ className = "" }: { className?: string }) {
     const g = cv.getContext("2d");
     if (!g) return;
     const partikler = lagPartikler();
-    const rolig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Står stille: tegnes én gang (og på nytt bare hvis vindusstørrelsen endres)
+    const rolig = true;
     let raf = 0;
     let synlig = true;
     let W = 0;
@@ -74,7 +75,10 @@ export default function Partikler({ className = "" }: { className?: string }) {
       cv.height = H * dpr;
     };
     storrelse();
-    const ro = new ResizeObserver(storrelse);
+    const ro = new ResizeObserver(() => {
+      storrelse();
+      if (!raf) raf = requestAnimationFrame(tegn);
+    });
     ro.observe(cv);
     const io = new IntersectionObserver(([e]) => {
       synlig = e.isIntersecting;
@@ -88,7 +92,7 @@ export default function Partikler({ className = "" }: { className?: string }) {
       if (!g) return;
       const t = rolig ? 8 : (now - start) / 1000;
       // hvor langt du har scrollet forbi toppen (0 til 1)
-      const s = Math.min(1, Math.max(0, window.scrollY / (H * 0.9)));
+      const s = 0;
       const spre = s * s * 2.4;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, W, H);
@@ -126,16 +130,11 @@ export default function Partikler({ className = "" }: { className?: string }) {
       if (synlig && !rolig) raf = requestAnimationFrame(tegn);
     }
     raf = requestAnimationFrame(tegn);
-    const onScroll = () => {
-      if (rolig && !raf) raf = requestAnimationFrame(tegn);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
-      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 

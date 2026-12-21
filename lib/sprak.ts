@@ -11,6 +11,7 @@ export const sider = {
   problem: { no: "/problem-og-losning", en: "/en/problem-and-solution" },
   baerekraft: { no: "/baerekraft", en: "/en/sustainability" },
   teknologi: { no: "/teknologi", en: "/en/technology" },
+  forskning: { no: "/forskning", en: "/en/research" },
 } as const;
 
 export type Side = keyof typeof sider;

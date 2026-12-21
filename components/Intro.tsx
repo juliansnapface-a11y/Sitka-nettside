@@ -9,10 +9,10 @@ export default function Intro() {
   const t = innhold[useSprak()];
   return (
     <section className="bg-ink">
-      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
+      <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
         <ScrollOrd
           tekst={t.intro}
-          className="max-w-[22ch] font-tight text-[clamp(1.7rem,3.4vw,3.5rem)] font-light leading-[1.12] tracking-[-0.03em] md:max-w-[26ch]"
+          className="max-w-[22ch] font-tight text-[clamp(1.4rem,2.6vw,2.7rem)] font-light leading-[1.12] tracking-[-0.03em] md:max-w-[26ch]"
         />
       </div>
     </section>

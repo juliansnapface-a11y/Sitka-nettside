@@ -19,7 +19,7 @@ const no = {
     nr: "01",
     etikett: "Anatomi",
     tittel: "Lag for lag.",
-    ingress: "Fem nivåer, fra treet i skogen til strøet i stallen. Scroll for å ta materialet fra hverandre.",
+    ingress: "Fem nivåer, fra treet i skogen til strøet i stallen.",
     hopp: "Hopp over",
     lag: [
       {
@@ -164,7 +164,7 @@ const en: TeknologiTekst = {
     nr: "01",
     etikett: "Anatomy",
     tittel: "Layer by layer.",
-    ingress: "Five levels, from the tree in the forest to the bedding in the stable. Scroll to take the material apart.",
+    ingress: "Five levels, from the tree in the forest to the bedding in the stable.",
     hopp: "Skip",
     lag: [
       {

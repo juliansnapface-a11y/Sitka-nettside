@@ -4,7 +4,7 @@
 // Man kan også trykke på et steg for å lese om det.
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 
 export type KretslopSteg = { tittel: string; tekst: string };
 
@@ -16,7 +16,7 @@ export default function Kretslop({ steg, hint }: { steg: KretslopSteg[]; hint: s
   const [rort, setRort] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const synlig = useInView(ref, { margin: "-10% 0px" });
-  const rolig = useReducedMotion();
+  const rolig = true; // ingen animasjon på nettsiden
   const n = steg.length;
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function Kretslop({ steg, hint }: { steg: KretslopSteg[]; hint: s
     <div ref={ref} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div className="relative mx-auto w-full max-w-[520px]">
         <svg viewBox="0 0 500 500" className="w-full overflow-visible">
-          <circle cx={C} cy={C} r={RR} fill="none" stroke="#F4EEEE" strokeOpacity="0.12" strokeWidth="2" />
+          <circle cx={C} cy={C} r={RR} fill="none" stroke="#F4EEEE" strokeOpacity="0.12" strokeWidth="1" />
           {/* den røde buen fram til aktivt steg */}
           <motion.circle
             cx={C}
@@ -45,7 +45,7 @@ export default function Kretslop({ steg, hint }: { steg: KretslopSteg[]; hint: s
             r={RR}
             fill="none"
             stroke={RED}
-            strokeWidth="4"
+            strokeWidth="2"
             strokeLinecap="round"
             style={{ rotate: -90, transformOrigin: "250px 250px", transformBox: "view-box" }}
             animate={{ pathLength: aktiv === 0 ? 0.02 : aktiv / n }}
@@ -86,10 +86,10 @@ export default function Kretslop({ steg, hint }: { steg: KretslopSteg[]; hint: s
                 <motion.circle
                   cx={p.x}
                   cy={p.y}
-                  r={30}
-                  animate={{ fill: on ? RED : "#0C0505", scale: on ? 1.12 : 1 }}
+                  r={28}
+                  animate={{ fill: on ? RED : "#0C0505", scale: on ? 1.08 : 1 }}
                   stroke={RED}
-                  strokeWidth={2.5}
+                  strokeWidth={1.5}
                   style={{ transformOrigin: `${p.x}px ${p.y}px`, transformBox: "view-box" }}
                   transition={{ duration: 0.4 }}
                 />
@@ -98,9 +98,9 @@ export default function Kretslop({ steg, hint }: { steg: KretslopSteg[]; hint: s
                   y={p.y + 7}
                   textAnchor="middle"
                   fill="#F4EEEE"
-                  fontSize="20"
-                  fontWeight="700"
-                  style={{ fontFamily: "var(--font-oswald)", pointerEvents: "none" }}
+                  fontSize="16"
+                  fontWeight="500"
+                  style={{ fontFamily: "var(--font-plex-mono)", pointerEvents: "none" }}
                 >
                   0{i + 1}
                 </text>
@@ -113,8 +113,8 @@ export default function Kretslop({ steg, hint }: { steg: KretslopSteg[]; hint: s
               <AnimatePresence mode="wait">
                 <motion.p
                   key={aktiv}
-                  className="font-display text-2xl font-bold uppercase leading-tight text-off"
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  className="font-tight text-2xl font-light leading-tight tracking-[-0.02em] text-off"
+                  initial={false}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.35 }}
@@ -125,10 +125,10 @@ export default function Kretslop({ steg, hint }: { steg: KretslopSteg[]; hint: s
             </div>
           </foreignObject>
         </svg>
-        <p className="mt-2 text-center font-display text-xs uppercase tracking-[0.3em] text-off/40">{hint}</p>
+        <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-off/40">{hint}</p>
       </div>
 
-      <ol className="space-y-3">
+      <ol>
         {steg.map((s, i) => (
           <li key={s.tittel}>
             <button
@@ -136,13 +136,13 @@ export default function Kretslop({ steg, hint }: { steg: KretslopSteg[]; hint: s
                 setRort(true);
                 setAktiv(i);
               }}
-              className={`w-full rounded-2xl border p-5 text-left transition-colors ${
-                i === aktiv ? "border-red bg-red/10" : "border-off/10 hover:border-off/30"
+              className={`w-full border-t py-5 text-left transition-colors ${
+                i === aktiv ? "border-red" : "border-off/12 hover:border-off/30"
               }`}
             >
-              <span className="font-display text-xs text-red">0{i + 1}</span>
-              <span className="ml-3 font-display text-xl uppercase tracking-wide">{s.tittel}</span>
-              <span className={`mt-2 block text-off/70 ${i === aktiv ? "" : "hidden md:block md:text-off/45"}`}>{s.tekst}</span>
+              <span className="font-mono text-[10px] tracking-[0.15em] text-red">0{i + 1}</span>
+              <span className={`ml-4 font-tight text-xl font-light tracking-[-0.01em] ${i === aktiv ? "text-off" : "text-off/70"}`}>{s.tittel}</span>
+              <span className={`mt-2 block font-tight text-[14px] leading-relaxed ${i === aktiv ? "text-off/70" : "hidden md:block md:text-off/40"}`}>{s.tekst}</span>
             </button>
           </li>
         ))}

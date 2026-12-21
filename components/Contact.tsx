@@ -11,23 +11,23 @@ export default function Contact() {
     <section id="kontakt" className="relative overflow-hidden border-t border-off/10 bg-ink">
       {/* svak rød glød i bakgrunnen */}
       <div className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[90vmin] w-[90vmin] -translate-x-1/2 rounded-full bg-red/15 blur-[120px]" />
-      <div className="relative mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
+      <div className="relative mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
         <Etikett>{t.etikett}</Etikett>
-        <h2 className="mt-8 max-w-5xl font-tight text-[clamp(2.3rem,5vw,5.25rem)] font-light leading-[1] tracking-[-0.035em]">
+        <h2 className="mt-8 max-w-5xl font-tight text-[clamp(2.1rem,4.4vw,4.75rem)] font-light leading-[1] tracking-[-0.035em]">
           <Linjer linjer={[t.tittel]} />
         </h2>
         <Tone className="mt-10 grid gap-8 md:grid-cols-12">
-          <p className="max-w-md font-tight text-base leading-relaxed text-off/60 md:col-span-5 md:text-[17px]">{t.tekst}</p>
+          <p className="max-w-md font-tight text-base leading-relaxed text-off/60 md:col-span-5 md:text-[16px]">{t.tekst}</p>
           <div className="flex flex-col items-start gap-4 md:col-span-5 md:col-start-8">
             {kontakt.epost ? (
               <>
                 <Knapp href={`mailto:${kontakt.epost}`}>{t.sendEpost}</Knapp>
-                <a href={`mailto:${kontakt.epost}`} className="font-mono text-[12px] tracking-[0.08em] text-off/50 transition-colors hover:text-off">
+                <a href={`mailto:${kontakt.epost}`} className="font-mono text-[11px] tracking-[0.08em] text-off/50 transition-colors hover:text-off">
                   {kontakt.epost}
                 </a>
               </>
             ) : (
-              <p className="font-mono text-[12px] text-off/50">{t.epostSnart}</p>
+              <p className="font-mono text-[11px] text-off/50">{t.epostSnart}</p>
             )}
           </div>
         </Tone>

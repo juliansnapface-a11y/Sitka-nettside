@@ -3,11 +3,8 @@
 
 import type { BildeNavn } from "@/components/bilder";
 import type { Sprak } from "@/lib/sprak";
-import SmoothScroll from "@/components/SmoothScroll";
-import { kontakt } from "@/components/innhold";
-import { Etikett, Knapp, Linjer, Tone } from "@/components/ny/Animasjon";
 import Foto from "@/components/ny/Foto";
-import { Rik, SideFooter, SideHeader } from "./Felles";
+import { Faktaboks, Kapittel, KontaktBlokk, Rik, SideFooter, SideHeader, SideTopp, stil } from "./Felles";
 
 type Blokk =
   | { type: "p"; tekst: string }
@@ -318,35 +315,19 @@ function Blokker({ blokker }: { blokker: Blokk[] }) {
       {blokker.map((b, i) => {
         if (b.type === "p")
           return (
-            <Tone key={i}>
-              <p>
-                <Rik tekst={b.tekst} />
-              </p>
-            </Tone>
+            <p key={i}>
+              <Rik tekst={b.tekst} />
+            </p>
           );
         if (b.type === "fakta")
-          return (
-            <Tone key={i} className="my-12! border-t border-off/15 pt-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-red">{b.tittel}</p>
-              <ul className="mt-5">
-                {b.punkter.map((p, k) => (
-                  <li key={p} className="flex gap-5 border-b border-off/10 py-3.5 text-[16px] text-off/75">
-                    <span className="pt-1 font-mono text-[11px] tracking-[0.15em] text-off/35">0{k + 1}</span>
-                    <span>
-                      <Rik tekst={p} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Tone>
-          );
+          return <Faktaboks key={i} tittel={b.tittel} punkter={b.punkter} className="my-12!" />;
         if (b.type === "bilde")
           return <Foto key={i} navn={b.navn} posisjon={b.position} ramme="aspect-[3/2]" sizes="(min-width: 768px) 55vw, 100vw" className="my-12!" />;
         return (
           <ol key={i} className="mt-12! grid gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-5">
             {b.punkter.map((s, k) => (
               <li key={s} className="border-t border-off/20 pt-4">
-                <span className="font-mono text-[11px] tracking-[0.15em] text-red">0{k + 1}</span>
+                <span className="font-mono text-[10px] tracking-[0.15em] text-red">0{k + 1}</span>
                 <span className="mt-2 block font-tight text-lg font-light leading-snug text-off">{s}</span>
               </li>
             ))}
@@ -357,66 +338,24 @@ function Blokker({ blokker }: { blokker: Blokk[] }) {
   );
 }
 
-const kontaktTekst = {
-  no: { etikett: "Kontakt", tittel: "Vil du teste Sitka i stallen?", tekst: "Send oss en e-post, så tar vi kontakt.", knapp: "Send e-post" },
-  en: { etikett: "Contact", tittel: "Want to try Sitka in your stable?", tekst: "Send us an email and we will get back to you.", knapp: "Send email" },
-};
-
 export default function ProblemSide({ lang }: { lang: Sprak }) {
   const t = tekst[lang];
-  const k = kontaktTekst[lang];
   return (
     <div className="min-h-svh bg-ink text-off">
-      <SmoothScroll />
       <SideHeader lang={lang} side="problem" />
 
       <main>
-        <section className="mx-auto max-w-[1440px] px-5 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24">
-          <Tone play y={10}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-off/55">{t.kicker}</p>
-          </Tone>
-          <h1 className="mt-6 font-tight text-[clamp(2.3rem,5vw,5.25rem)] font-light leading-[1] tracking-[-0.035em]">
-            <Linjer linjer={[t.tittelA, t.tittelB]} play delay={0.1} farger={["text-off", "text-off/45"]} />
-          </h1>
-          <Tone play delay={0.5} className="mt-8 max-w-2xl">
-            <p className="font-tight text-lg leading-relaxed text-off/65 md:text-xl">{t.ingress}</p>
-          </Tone>
-        </section>
+        <SideTopp kicker={t.kicker} tittel={[t.tittelA, t.tittelB]} ingress={t.ingress} />
 
         {t.kapitler.map((kap) => (
-          <section key={kap.id} id={kap.id} className="scroll-mt-24 border-t border-off/10">
-            <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28">
-              <div className="md:col-span-4">
-                <div className="md:sticky md:top-28">
-                  <Etikett nr={kap.nr}>{kap.kicker}</Etikett>
-                  <h2 className="mt-6 font-tight text-[clamp(2rem,3.4vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em]">
-                    <Linjer linjer={[kap.tittel]} />
-                  </h2>
-                </div>
-              </div>
-              <div className="space-y-6 font-tight text-[17px] leading-relaxed text-off/65 md:col-span-7 md:col-start-6 [&_strong]:font-normal [&_strong]:text-off">
-                <Blokker blokker={kap.blokker} />
-              </div>
+          <Kapittel key={kap.id} id={kap.id} nr={kap.nr} kicker={kap.kicker} tittel={kap.tittel}>
+            <div className={`space-y-5 ${stil.brod}`}>
+              <Blokker blokker={kap.blokker} />
             </div>
-          </section>
+          </Kapittel>
         ))}
 
-        <section className="relative overflow-hidden border-t border-off/10">
-          <div className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[90vmin] w-[90vmin] -translate-x-1/2 rounded-full bg-red/15 blur-[120px]" />
-          <div className="relative mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
-            <Etikett>{k.etikett}</Etikett>
-            <h2 className="mt-8 max-w-5xl font-tight text-[clamp(2.3rem,5vw,5.25rem)] font-light leading-[1] tracking-[-0.035em]">
-              <Linjer linjer={[k.tittel]} />
-            </h2>
-            <Tone className="mt-8 flex flex-col items-start gap-6">
-              <p className="max-w-md font-tight text-[17px] leading-relaxed text-off/60">{k.tekst}</p>
-              <Knapp href={`mailto:${kontakt.epost}`}>{k.knapp}</Knapp>
-              <a href={`mailto:${kontakt.epost}`} className="font-mono text-[12px] tracking-[0.08em] text-off/50 transition-colors hover:text-off">
-                {kontakt.epost}
-              </a>
-            </Tone>
-          </div>
-        </section>
+        <KontaktBlokk lang={lang} />
       </main>
 
       <SideFooter lang={lang} side="problem" />

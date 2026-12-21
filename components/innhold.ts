@@ -24,6 +24,7 @@ const no = {
     teknologi: "Teknologi",
     problem: "Problemet og løsningen",
     baerekraft: "Bærekraft",
+    forskning: "Forskning",
     kontakt: "Kontakt",
     menyKnapp: "Meny",
     lukk: "Lukk",
@@ -35,11 +36,13 @@ const no = {
     ingress: "Vi gjør en fremmed tresort om til biokull som skal binde lukt, fukt og ammoniakk i hønsehus og staller.",
     utforsk: "Utforsk teknologien",
     kontakt: "Ta kontakt",
+    // forklaringen nederst til høyre ved filmen av molekylet
+    molekyl: "Ammoniakk, gassen strøet skal binde",
     pause: "Pause bevegelse",
     spill: "Start bevegelse",
     scroll: "Scroll",
   },
-  // Den store teksten som lyser opp ord for ord når du scroller
+  // Den store teksten rett under toppen
   intro:
     "Sitkagran er et fremmed treslag som tar over norsk natur. Vi gjør det om til biokull, et porøst karbonmateriale som skal binde lukt, fukt og ammoniakk i stallen. Når strøet er brukt, går karbonet tilbake til jorda.",
   problem: {
@@ -159,6 +162,7 @@ const en: Innhold = {
     teknologi: "Technology",
     problem: "Problem and solution",
     baerekraft: "Sustainability",
+    forskning: "Research",
     kontakt: "Contact",
     menyKnapp: "Menu",
     lukk: "Close",
@@ -171,6 +175,7 @@ const en: Innhold = {
       "We turn an invasive tree species into biochar, designed to bind odour, moisture and ammonia in poultry houses and stables.",
     utforsk: "Explore the technology",
     kontakt: "Get in touch",
+    molekyl: "Ammonia, the gas the bedding is designed to bind",
     pause: "Pause motion",
     spill: "Play motion",
     scroll: "Scroll",
