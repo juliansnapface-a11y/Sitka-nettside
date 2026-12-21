@@ -5,10 +5,7 @@
 
 import Image from "next/image";
 import type { Sprak } from "@/lib/sprak";
-import { Etikett, Knapp } from "@/components/ny/Animasjon";
-import { BredtKapittel, Kapittel, SideFooter, SideHeader, SideTopp, stil } from "./Felles";
-import Scenariofigur, { type Scenario } from "./Scenariofigur";
-import { areal } from "./scenario";
+import { SideFooter, SideHeader, stil } from "./Felles";
 
 const PDF = "/forskning/sitka-fagrapport.pdf";
 
@@ -258,195 +255,38 @@ const tekst: Record<Sprak, Tekst> = {
   },
 };
 
-// Tabellen fra rapporten (kapittel 6.2): hovedverdi og usikkerhetsspenn
-const tabell: Record<string, Record<number, string>> = {
-  A: { 2035: "(15–172)", 2050: "(40–292)", 2100: "(123–500)" },
-  B: { 2035: "(11–150)", 2050: "(30–232)", 2100: "(93–375)" },
-  C: { 2035: "(8–127)", 2050: "(20–172)", 2100: "(62–250)" },
-};
-
-// Fargene på linjene: samme røde farge i tre styrker (sterkest for «ingen tiltak»)
-const FARGER = ["#E0201A", "#EB625A", "#F4A9A3"];
-
-function MerkeLapp({ merke, t }: { merke: Merke; t: Tekst }) {
-  const farge = merke === "dok" ? "bg-off/70" : merke === "anslag" ? "bg-off/35" : "bg-red";
-  return (
-    <span className={`inline-flex items-center gap-2 ${stil.mono} text-off/50`}>
-      <span className={`block h-1.5 w-1.5 rounded-full ${farge}`} />
-      {t.merker[merke].navn}
-    </span>
-  );
-}
-
 export default function ForskningSide({ lang }: { lang: Sprak }) {
   const t = tekst[lang];
-  const scenarioer: Scenario[] = [
-    { id: "A", navn: t.scenario.navn[0], slutt: 500, farge: FARGER[0] },
-    { id: "B", navn: t.scenario.navn[1], slutt: 375, farge: FARGER[1] },
-    { id: "C", navn: t.scenario.navn[2], slutt: 250, farge: FARGER[2] },
-  ];
+  // Listen over rapporter. Legg til flere her når dere har dem (PDF-en i public/forskning/).
+  const rapporter = [{ navn: t.om.rader[0].verdi, href: PDF, bilde: "/forskning/fagrapport-forside.webp", info: `${t.om.rader[2].verdi} · ${t.om.rader[3].verdi}` }];
 
   return (
     <div className="min-h-svh bg-ink text-off">
       <SideHeader lang={lang} side="forskning" />
-
       <main>
-        <SideTopp kicker={t.kicker} tittel={t.tittel} ingress={t.ingress}>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Knapp href={PDF}>{t.les}</Knapp>
-            <a href={PDF} download="SITKA-Fagrapport.pdf" className="font-tight text-[14px] text-off/70 underline decoration-off/25 underline-offset-[6px] transition-colors hover:text-off hover:decoration-red">
-              {t.lastNed}
-            </a>
-          </div>
-        </SideTopp>
-
-        {/* forsiden av rapporten og fakta om den */}
-        <section className="border-t border-off/10">
-          <div className={`${stil.boks} grid gap-10 py-16 md:grid-cols-12 md:py-20`}>
-            <a href={PDF} target="_blank" rel="noreferrer" className="group block md:col-span-4" aria-label={t.les}>
-              <div className="relative aspect-[1/1.414] w-full max-w-[340px] overflow-hidden rounded-sm bg-off shadow-[0_30px_80px_-20px_rgba(224,32,26,0.35)] ring-1 ring-off/10">
-                <Image src="/forskning/fagrapport-forside.webp" alt={t.om.rader[0].verdi} fill sizes="(min-width: 768px) 340px, 80vw" className="object-cover" />
-              </div>
-            </a>
-            <div className="md:col-span-7 md:col-start-6">
-              <Etikett>{t.om.etikett}</Etikett>
-              <dl className="mt-8">
-                {t.om.rader.map((r) => (
-                  <div key={r.navn} className="grid gap-2 border-t border-off/12 py-4 sm:grid-cols-3 sm:gap-6">
-                    <dt className={`${stil.mono} text-off/40 sm:pt-1`}>{r.navn}</dt>
-                    <dd className="font-tight text-[15px] text-off/85 sm:col-span-2 md:text-base">{r.verdi}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
+        <section className={`${stil.boks} pb-16 pt-14 md:pb-20 md:pt-20`}>
+          <p className={`${stil.mono} text-off/55`}>{lang === "en" ? "Research" : "Forskning"}</p>
+          <h1 className={`mt-6 ${stil.h1}`}>{lang === "en" ? "Research reports." : "Forskningsrapporter."}</h1>
         </section>
-
-        {/* hovedfunn som store tall */}
-        <BredtKapittel id="funn" nr="01" kicker={t.funn.kicker} tittel={t.funn.tittel}>
-          <ol className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {t.funn.tall.map((f) => (
-              <li key={f.verdi} className="relative border-t border-off/15 pt-6">
-                <span className="absolute left-0 top-0 block h-px w-12 bg-red" />
-                <p className="font-tight text-[clamp(2.2rem,3.6vw,3.4rem)] font-extralight leading-none tracking-[-0.03em]">{f.verdi}</p>
-                <p className={`mt-4 ${stil.mono} text-red`}>{f.navn}</p>
-                <p className={`mt-3 ${stil.liten}`}>{f.tekst}</p>
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
-                  <MerkeLapp merke={f.merke} t={t} />
-                  <span className="font-mono text-[10px] text-off/35">{f.kilde}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </BredtKapittel>
-
-        {/* figuren med de tre scenarioene */}
-        <BredtKapittel id="prognoser" nr="02" kicker={t.scenario.kicker} tittel={t.scenario.tittel} ingress={<p>{t.scenario.ingress}</p>}>
-          <p className={`mb-4 ${stil.mono} text-off/45`}>{t.scenario.akse}</p>
-          <Scenariofigur scenarioer={scenarioer} enhet={t.scenario.enhet} aarTekst={t.scenario.aar} beskrivelse={t.scenario.beskrivelse} />
-
-          {/* samme tall som tabell (fra rapporten) */}
-          <div className="mt-12 overflow-x-auto">
-            <table className="w-full min-w-[520px] border-collapse text-left">
-              <thead>
-                <tr className={`${stil.mono} text-off/40`}>
-                  <th className="border-b border-off/15 py-3 pr-4 font-normal">{t.scenario.tabell.scenario}</th>
-                  {[2035, 2050, 2100].map((a) => (
-                    <th key={a} className="border-b border-off/15 px-4 py-3 text-right font-normal">
-                      {a}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="font-tight text-[14px] text-off/80 md:text-[15px]">
-                {scenarioer.map((s) => (
-                  <tr key={s.id}>
-                    <td className="border-b border-off/10 py-3.5 pr-4">
-                      <span className="flex items-center gap-3">
-                        <span className="block h-[2px] w-4 rounded-full" style={{ backgroundColor: s.farge }} />
-                        <span className="font-mono text-[10px] text-off/45">{s.id}</span>
-                        {s.navn}
-                      </span>
-                    </td>
-                    {[2035, 2050, 2100].map((a) => (
-                      <td key={a} className="border-b border-off/10 px-4 py-3.5 text-right tabular-nums">
-                        <span className="text-off">{Math.round(areal(s.slutt, a))}</span> <span className="text-off/40">{tabell[s.id][a]}</span>
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-5 max-w-3xl font-tight text-[13px] leading-relaxed text-off/45">{t.scenario.tabell.merknad}</p>
-        </BredtKapittel>
-
-        {/* innholdsfortegnelsen, med lenker rett til riktig side i PDF-en */}
-        <Kapittel id="innhold" nr="03" kicker={t.innhold.kicker} tittel={t.innhold.tittel}>
-          <ol>
-            {t.innhold.kapitler.map((k) => (
-              <li key={k.nr}>
-                <a
-                  href={`${PDF}#page=${k.side.split("–")[0]}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-baseline gap-5 border-b border-off/10 py-3.5 transition-colors hover:border-off/30"
-                >
-                  <span className="w-6 shrink-0 font-mono text-[10px] tracking-[0.1em] text-red">{k.nr.padStart(2, "0")}</span>
-                  <span className="flex-1 font-tight text-[15px] text-off/80 transition-colors group-hover:text-off md:text-base">{k.navn}</span>
-                  <span className="font-mono text-[10px] tracking-[0.1em] text-off/40">
-                    {t.innhold.side} {k.side}
+        <section className="border-t border-off/10">
+          <ul className={`${stil.boks} py-12 md:py-16`}>
+            {rapporter.map((r) => (
+              <li key={r.href}>
+                <a href={r.href} target="_blank" rel="noreferrer" className="group flex items-center gap-6 border-b border-off/10 py-6 md:gap-10">
+                  <span className="relative block aspect-[1/1.414] w-20 shrink-0 overflow-hidden rounded-sm bg-off md:w-28">
+                    <Image src={r.bilde} alt="" fill sizes="112px" className="object-cover" />
                   </span>
+                  <span className="flex-1">
+                    <span className={`block ${stil.h3} group-hover:text-red`}>{r.navn}</span>
+                    <span className={`mt-3 block ${stil.mono} text-off/45`}>{r.info} · PDF</span>
+                  </span>
+                  <span aria-hidden className="text-xl text-off/60 group-hover:text-red">→</span>
                 </a>
               </li>
             ))}
-          </ol>
-        </Kapittel>
-
-        {/* metode og merkingen rapporten bruker */}
-        <Kapittel id="metode" nr="04" kicker={t.metode.kicker} tittel={t.metode.tittel}>
-          <div className={`space-y-5 ${stil.brod}`}>
-            {t.metode.avsnitt.map((a) => (
-              <p key={a}>{a}</p>
-            ))}
-          </div>
-          <p className={`mt-12 ${stil.mono} text-red`}>{t.metode.merking}</p>
-          <ul className="mt-5">
-            {(["dok", "anslag", "egen"] as Merke[]).map((m) => (
-              <li key={m} className="grid gap-2 border-t border-off/12 py-5 sm:grid-cols-3 sm:gap-6">
-                <span className="sm:pt-1">
-                  <MerkeLapp merke={m} t={t} />
-                </span>
-                <span className={`sm:col-span-2 ${stil.liten}`}>{t.merker[m].tekst}</span>
-              </li>
-            ))}
           </ul>
-        </Kapittel>
-
-        {/* selve rapporten */}
-        <BredtKapittel id="rapport" nr="05" kicker={t.leser.kicker} tittel={t.leser.tittel} ingress={<p>{t.leser.tekst}</p>}>
-          <div className="hidden overflow-hidden rounded-md border border-off/10 bg-[#1a1414] md:block">
-            <iframe src={`${PDF}#view=FitH`} title={t.om.rader[0].verdi} className="block h-[85svh] min-h-[640px] w-full" loading="lazy" />
-          </div>
-          <a href={PDF} target="_blank" rel="noreferrer" className="flex items-center gap-5 border-y border-off/15 py-5 md:hidden">
-            <span className="relative block aspect-[1/1.414] w-20 shrink-0 overflow-hidden rounded-sm bg-off">
-              <Image src="/forskning/fagrapport-forside.webp" alt="" fill sizes="80px" className="object-cover" />
-            </span>
-            <span className="font-tight text-[15px] text-off/85">
-              {t.leser.mobil} <span aria-hidden>→</span>
-            </span>
-          </a>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Knapp href={PDF} variant="strek">
-              {t.les}
-            </Knapp>
-            <a href={PDF} download="SITKA-Fagrapport.pdf" className="font-tight text-[14px] text-off/70 underline decoration-off/25 underline-offset-[6px] transition-colors hover:text-off hover:decoration-red">
-              {t.lastNed}
-            </a>
-          </div>
-        </BredtKapittel>
+        </section>
       </main>
-
       <SideFooter lang={lang} side="forskning" />
     </div>
   );
