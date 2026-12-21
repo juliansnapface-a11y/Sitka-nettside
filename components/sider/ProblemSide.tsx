@@ -1,10 +1,10 @@
-// Siden «Problemet og løsningen» på norsk og engelsk.
-// Siden er med vilje rolig: ingen animasjoner eller scroll-effekter.
-// Tekst med **stjerner** rundt blir fet skrift.
+// Siden «Problemet og løsningen» på norsk og engelsk, i samme rolige stil som forsiden og teknologisiden.
+// Tekst med **stjerner** rundt blir uthevet.
 
 import type { BildeNavn } from "@/components/bilder";
 import type { Sprak } from "@/lib/sprak";
-import { Bilde, Faktaboks, Kapittel, KontaktBlokk, Rik, SideFooter, SideHeader } from "./Felles";
+import Foto from "@/components/ny/Foto";
+import { Faktaboks, Kapittel, KontaktBlokk, Rik, SideFooter, SideHeader, SideTopp, stil } from "./Felles";
 
 type Blokk =
   | { type: "p"; tekst: string }
@@ -309,7 +309,7 @@ const tekst: Record<Sprak, Tekst> = {
   },
 };
 
-function Blokker({ blokker, lang }: { blokker: Blokk[]; lang: Sprak }) {
+function Blokker({ blokker }: { blokker: Blokk[] }) {
   return (
     <>
       {blokker.map((b, i) => {
@@ -319,14 +319,16 @@ function Blokker({ blokker, lang }: { blokker: Blokk[]; lang: Sprak }) {
               <Rik tekst={b.tekst} />
             </p>
           );
-        if (b.type === "fakta") return <Faktaboks key={i} tittel={b.tittel} punkter={b.punkter} />;
-        if (b.type === "bilde") return <Bilde key={i} navn={b.navn} lang={lang} position={b.position} />;
+        if (b.type === "fakta")
+          return <Faktaboks key={i} tittel={b.tittel} punkter={b.punkter} className="my-12!" />;
+        if (b.type === "bilde")
+          return <Foto key={i} navn={b.navn} posisjon={b.position} ramme="aspect-[3/2]" sizes="(min-width: 768px) 55vw, 100vw" className="my-12!" />;
         return (
-          <ol key={i} className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+          <ol key={i} className="mt-12! grid gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-5">
             {b.punkter.map((s, k) => (
-              <li key={s} className="rounded-xl border border-off/15 p-4">
-                <span className="font-display text-xs text-red">0{k + 1}</span>
-                <span className="mt-1 block font-display text-lg uppercase leading-tight">{s}</span>
+              <li key={s} className="border-t border-off/20 pt-4">
+                <span className="font-mono text-[10px] tracking-[0.15em] text-red">0{k + 1}</span>
+                <span className="mt-2 block font-tight text-lg font-light leading-snug text-off">{s}</span>
               </li>
             ))}
           </ol>
@@ -342,20 +344,14 @@ export default function ProblemSide({ lang }: { lang: Sprak }) {
     <div className="min-h-svh bg-ink text-off">
       <SideHeader lang={lang} side="problem" />
 
-      <main className="mx-auto max-w-6xl px-5 md:px-10">
-        <div className="py-16 md:py-24">
-          <p className="font-display text-xs uppercase tracking-[0.35em] text-red md:text-sm">{t.kicker}</p>
-          <h1 className="mt-6 font-display text-5xl font-bold uppercase leading-[0.9] sm:text-6xl md:text-8xl">
-            {t.tittelA}
-            <br />
-            <span className="text-red">{t.tittelB}</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-xl leading-relaxed text-off/75">{t.ingress}</p>
-        </div>
+      <main>
+        <SideTopp kicker={t.kicker} tittel={[t.tittelA, t.tittelB]} ingress={t.ingress} />
 
-        {t.kapitler.map((k) => (
-          <Kapittel key={k.id} id={k.id} nr={k.nr} kicker={k.kicker} tittel={k.tittel}>
-            <Blokker blokker={k.blokker} lang={lang} />
+        {t.kapitler.map((kap) => (
+          <Kapittel key={kap.id} id={kap.id} nr={kap.nr} kicker={kap.kicker} tittel={kap.tittel}>
+            <div className={`space-y-5 ${stil.brod}`}>
+              <Blokker blokker={kap.blokker} />
+            </div>
           </Kapittel>
         ))}
 

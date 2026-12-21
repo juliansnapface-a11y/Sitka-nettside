@@ -4,7 +4,7 @@
 // Hver ring er tegnet som årringer, som i logoen. Trykk på en ring for å lese mer.
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 
 export type Soyle = { id: string; navn: string; kort: string; punkter: { tittel: string; tekst: string }[] };
 export type TrippelTekst = {
@@ -32,7 +32,7 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
   const [rort, setRort] = useState(false); // har brukeren trykket selv?
   const ref = useRef<HTMLDivElement>(null);
   const synlig = useInView(ref, { once: true, margin: "-15% 0px" });
-  const roligBevegelse = useReducedMotion();
+  const roligBevegelse = true; // ingen animasjon på nettsiden
 
   // Går av seg selv gjennom ringene til brukeren tar over
   useEffect(() => {
@@ -54,7 +54,7 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
         <svg viewBox="40 30 520 500" className="w-full overflow-visible" role="group" aria-label={tekst.hint}>
           <defs>
             <radialGradient id="tbl-glo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor={RED} stopOpacity="0.35" />
+              <stop offset="0%" stopColor={RED} stopOpacity="0.18" />
               <stop offset="100%" stopColor={RED} stopOpacity="0" />
             </radialGradient>
           </defs>
@@ -89,8 +89,8 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
                   cy={r.cy}
                   r={R}
                   fill={r.farge}
-                  initial={{ fillOpacity: 0 }}
-                  animate={{ fillOpacity: synlig ? (erAktiv ? 0.3 : 0.12) : 0 }}
+                  initial={false}
+                  animate={{ fillOpacity: erAktiv ? 0.3 : 0.12 }}
                   transition={{ duration: 0.8 }}
                 />
                 {/* årringer */}
@@ -104,9 +104,6 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
                     stroke={r.farge}
                     strokeWidth={j === 0 ? 4 : 2}
                     strokeOpacity={j === 0 ? 1 : 0.55}
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: synlig ? 1 : 0 }}
-                    transition={{ duration: 1.6, delay: 0.2 + i * 0.25 + j * 0.12, ease }}
                   />
                 ))}
                 {/* stiplet ring som snurrer rolig */}
@@ -129,9 +126,8 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
                   textAnchor="middle"
                   fill={OFF}
                   fontSize="24"
-                  fontWeight="700"
-                  letterSpacing="2"
-                  style={{ fontFamily: "var(--font-oswald)", textTransform: "uppercase", pointerEvents: "none" }}
+                  fontWeight="300"
+                  style={{ fontFamily: "var(--font-inter-tight)", pointerEvents: "none" }}
                 >
                   {tekst.soyler[i].navn}
                 </text>
@@ -170,16 +166,16 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
               y={309}
               textAnchor="middle"
               fill={OFF}
-              fontSize="17"
-              fontWeight="700"
-              letterSpacing="2"
-              style={{ fontFamily: "var(--font-oswald)", pointerEvents: "none" }}
+              fontSize="13"
+              fontWeight="500"
+              letterSpacing="3"
+              style={{ fontFamily: "var(--font-plex-mono)", pointerEvents: "none" }}
             >
               SITKA
             </text>
           </g>
         </svg>
-        <p className="mt-2 text-center font-display text-xs uppercase tracking-[0.3em] text-off/40">{tekst.hint}</p>
+        <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-off/40">{tekst.hint}</p>
       </div>
 
       <div>
@@ -190,8 +186,8 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
               key={so.id}
               onClick={() => velg(i)}
               aria-pressed={aktiv === i}
-              className={`rounded-full border px-4 py-2 font-display text-sm uppercase tracking-[0.15em] transition-colors ${
-                aktiv === i ? "border-red bg-red text-off" : "border-off/20 text-off/70 hover:border-red hover:text-off"
+              className={`rounded-full border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors ${
+                aktiv === i ? "border-off bg-off text-ink" : "border-off/20 text-off/60 hover:border-off/50 hover:text-off"
               }`}
             >
               {so.navn}
@@ -200,8 +196,8 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
           <button
             onClick={() => velg(-1)}
             aria-pressed={aktiv === -1}
-            className={`rounded-full border px-4 py-2 font-display text-sm uppercase tracking-[0.15em] transition-colors ${
-              aktiv === -1 ? "border-red bg-red text-off" : "border-off/20 text-off/70 hover:border-red hover:text-off"
+            className={`rounded-full border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors ${
+              aktiv === -1 ? "border-off bg-off text-ink" : "border-off/20 text-off/60 hover:border-off/50 hover:text-off"
             }`}
           >
             {tekst.knappAlle}
@@ -212,32 +208,32 @@ export default function TrippelBunnlinje({ tekst }: { tekst: TrippelTekst }) {
           <AnimatePresence mode="wait">
             <motion.div
               key={aktiv}
-              initial={{ opacity: 0, y: 24 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.45, ease }}
             >
-              <h3 className="font-display text-4xl font-bold uppercase leading-none md:text-5xl">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-red">{s ? s.kort : tekst.alle.kort}</p>
+              <h3 className="mt-3 font-tight text-3xl font-light leading-none tracking-[-0.02em] md:text-4xl">
                 {s ? s.navn : tekst.alle.navn}
               </h3>
-              <p className="mt-3 text-lg text-red">{s ? s.kort : tekst.alle.kort}</p>
               {s ? (
                 <ul className="mt-6 space-y-4">
                   {s.punkter.map((p, k) => (
                     <motion.li
                       key={p.tittel}
-                      className="border-l-2 border-red/60 pl-4"
-                      initial={{ opacity: 0, x: -12 }}
+                      className="border-t border-off/12 pt-4"
+                      initial={false}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.1 + k * 0.07, duration: 0.4 }}
                     >
-                      <p className="font-display text-lg uppercase tracking-wide">{p.tittel}</p>
-                      <p className="mt-1 text-off/70">{p.tekst}</p>
+                      <p className="font-tight text-[16px] text-off">{p.tittel}</p>
+                      <p className="mt-1 font-tight text-[14px] leading-relaxed text-off/60">{p.tekst}</p>
                     </motion.li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-6 max-w-lg text-lg leading-relaxed text-off/75">{tekst.alle.tekst}</p>
+                <p className="mt-6 max-w-lg font-tight text-[15px] leading-relaxed text-off/65 md:text-base">{tekst.alle.tekst}</p>
               )}
             </motion.div>
           </AnimatePresence>

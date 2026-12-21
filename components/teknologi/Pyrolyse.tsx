@@ -1,10 +1,8 @@
 "use client";
 
-// Pyrolyse: en kurve som tegnes mens du scroller. Den viser hvor mye fast masse som er igjen
+// Pyrolyse: en kurve (står stille). Den viser hvor mye fast masse som er igjen
 // når veden varmes opp, og hvilke trinn den går gjennom. Illustrasjon, ikke måledata.
 
-import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { Etikett, Linjer, Tone } from "../ny/Animasjon";
 import type { TeknologiTekst } from "./tekst";
 
@@ -41,34 +39,24 @@ const sti = glattSti(forlop);
 const soneGrenser = [0, 200, 300, 500, 700];
 
 export default function Pyrolyse({ t }: { t: TeknologiTekst["pyrolyse"] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 45%"] });
-  const tegnet = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const markor = useTransform(scrollYProgress, [0.82, 0.95], [0, 1]);
-  const [sone, setSone] = useState(-1);
-
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const T = p * 700;
-    const s = p <= 0.01 ? -1 : soneGrenser.findIndex((g, i) => i > 0 && T <= g) - 1;
-    setSone((f) => (f === s ? f : Math.max(-1, s)));
-  });
+  const sone: number = -1;
 
   return (
     <section id="pyrolyse" className="border-t border-off/10 bg-ink">
-      <div className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+      <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-6">
             <Etikett nr={t.nr}>{t.etikett}</Etikett>
-            <h2 className="mt-8 font-tight text-[clamp(2.2rem,4.8vw,5rem)] font-light leading-[1.04] tracking-[-0.03em]">
+            <h2 className="mt-8 font-tight text-[clamp(1.8rem,3.4vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em]">
               <Linjer linjer={[t.tittel]} />
             </h2>
           </div>
           <Tone className="md:col-span-5 md:col-start-8 md:pt-16">
-            <p className="font-tight text-base leading-relaxed text-off/60 md:text-[17px]">{t.tekst}</p>
+            <p className="font-tight text-base leading-relaxed text-off/60 md:text-[16px]">{t.tekst}</p>
           </Tone>
         </div>
 
-        <div ref={ref} className="mt-16 md:mt-24">
+        <div className="mt-12 md:mt-16">
           <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:overflow-visible md:px-0">
             <svg viewBox="0 0 1000 440" className="w-[760px] max-w-none md:w-full" role="img" aria-label={`${t.akseY} / ${t.akseX}. ${t.merknad}`}>
               {/* temperatursoner */}
@@ -117,18 +105,18 @@ export default function Pyrolyse({ t }: { t: TeknologiTekst["pyrolyse"] }) {
                 ↑ {t.akseY}
               </text>
 
-              {/* kurven tegnes mens du scroller */}
-              <motion.path d={sti} fill="none" stroke="#F4EEEE" strokeWidth="2" strokeLinecap="round" style={{ pathLength: tegnet }} />
+              {/* kurven (ferdig tegnet, står stille) */}
+              <path d={sti} fill="none" stroke="#F4EEEE" strokeWidth="2" strokeLinecap="round" />
 
               {/* markør ved ca. 600 °C */}
-              <motion.g style={{ opacity: markor }}>
+              <g>
                 <line x1={xT(600)} x2={xT(600)} y1={Y0 + 34} y2={Y1} stroke={RED} strokeDasharray="3 5" />
                 <circle cx={xT(600)} cy={yM(18.5)} r="6" fill={RED} />
                 <circle cx={xT(600)} cy={yM(18.5)} r="14" fill="none" stroke={RED} strokeOpacity="0.5" />
                 <text x={xT(600) - 10} y={yM(18.5) - 26} textAnchor="end" fontSize="12" letterSpacing="1.5" fill={RED} style={{ fontFamily: "var(--font-plex-mono)", textTransform: "uppercase" }}>
                   {t.markor}
                 </text>
-              </motion.g>
+              </g>
             </svg>
           </div>
           <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.15em] text-off/35">{t.merknad}</p>
@@ -136,29 +124,14 @@ export default function Pyrolyse({ t }: { t: TeknologiTekst["pyrolyse"] }) {
           <div className="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-4 md:gap-10">
             {t.soner.map((s, i) => (
               <div key={s.navn} className={`border-t pt-5 transition-colors duration-500 ${sone === i ? "border-red" : "border-off/15"}`}>
-                <p className={`font-mono text-[11px] tracking-[0.12em] transition-colors duration-500 ${sone === i ? "text-red" : "text-off/40"}`}>{s.temp}</p>
+                <p className={`font-mono text-[10px] tracking-[0.12em] transition-colors duration-500 ${sone === i ? "text-red" : "text-off/40"}`}>{s.temp}</p>
                 <h3 className="mt-3 font-tight text-xl font-light tracking-[-0.01em]">{s.navn}</h3>
-                <p className="mt-2 font-tight text-[15px] leading-relaxed text-off/55">{s.tekst}</p>
+                <p className="mt-2 font-tight text-[14px] leading-relaxed text-off/55">{s.tekst}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-24 md:mt-36">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-off/45">{t.produkterTittel}</p>
-          <div className="mt-6 grid gap-px overflow-hidden rounded-md border border-off/10 bg-off/10 md:grid-cols-3">
-            {t.produkter.map((p, i) => (
-              <Tone key={p.navn} delay={i * 0.1} className="bg-ink p-6 md:p-8">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.15em]">
-                  <span className={i === 0 ? "text-red" : "text-off/40"}>{p.fase}</span>
-                  <span className="text-off/25">0{i + 1}</span>
-                </div>
-                <h3 className={`mt-10 font-tight text-3xl font-light tracking-[-0.02em] ${i === 0 ? "text-off" : "text-off/80"}`}>{p.navn}</h3>
-                <p className="mt-3 font-tight text-[15px] leading-relaxed text-off/55">{p.tekst}</p>
-              </Tone>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

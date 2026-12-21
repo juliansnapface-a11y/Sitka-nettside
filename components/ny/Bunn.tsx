@@ -11,9 +11,10 @@ export default function Bunn({ lang, side }: { lang: Sprak; side: Side }) {
     { side: "teknologi", tekst: t.meny.teknologi },
     { side: "problem", tekst: t.meny.problem },
     { side: "baerekraft", tekst: t.meny.baerekraft },
+    { side: "forskning", tekst: t.meny.forskning },
   ];
-  const overskrift = "font-mono text-[11px] uppercase tracking-[0.18em] text-off/40";
-  const lenke = "font-tight text-[15px] text-off/75 transition-colors hover:text-off";
+  const overskrift = "font-mono text-[10px] uppercase tracking-[0.18em] text-off/40";
+  const lenke = "font-tight text-[14px] text-off/75 transition-colors hover:text-off";
 
   return (
     <footer className="border-t border-off/10 bg-ink">
@@ -24,7 +25,7 @@ export default function Bunn({ lang, side }: { lang: Sprak; side: Side }) {
             <img src="/media/sitka-ikon.svg" alt="" className="h-8 w-8" />
             <span className="font-display text-xl font-bold tracking-[0.16em]">SITKA</span>
           </a>
-          <p className="mt-5 max-w-xs font-tight text-[15px] leading-relaxed text-off/50">{t.bunn.slagord}</p>
+          <p className="mt-5 max-w-xs font-tight text-[14px] leading-relaxed text-off/50">{t.bunn.slagord}</p>
         </div>
 
         <div className="md:col-span-3">
@@ -63,7 +64,7 @@ export default function Bunn({ lang, side }: { lang: Sprak; side: Side }) {
           <SprakBytter side={side} className="mt-5 text-off/80" />
         </div>
       </div>
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between border-t border-off/10 px-5 py-6 font-mono text-[11px] uppercase tracking-[0.15em] text-off/35 md:px-10">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between border-t border-off/10 px-5 py-6 font-mono text-[10px] uppercase tracking-[0.15em] text-off/35 md:px-10">
         <span>© 2026 Sitka</span>
         <a href="#top" className="transition-colors hover:text-off">
           {t.bunn.tilToppen} ↑

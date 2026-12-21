@@ -24,6 +24,7 @@ const no = {
     teknologi: "Teknologi",
     problem: "Problemet og løsningen",
     baerekraft: "Bærekraft",
+    forskning: "Forskning",
     kontakt: "Kontakt",
     menyKnapp: "Meny",
     lukk: "Lukk",
@@ -35,11 +36,13 @@ const no = {
     ingress: "Vi gjør en fremmed tresort om til biokull som skal binde lukt, fukt og ammoniakk i hønsehus og staller.",
     utforsk: "Utforsk teknologien",
     kontakt: "Ta kontakt",
+    // forklaringen nederst til høyre ved filmen av molekylet
+    molekyl: "Ammoniakk, gassen strøet skal binde",
     pause: "Pause bevegelse",
     spill: "Start bevegelse",
     scroll: "Scroll",
   },
-  // Den store teksten som lyser opp ord for ord når du scroller
+  // Den store teksten rett under toppen
   intro:
     "Sitkagran er et fremmed treslag som tar over norsk natur. Vi gjør det om til biokull, et porøst karbonmateriale som skal binde lukt, fukt og ammoniakk i stallen. Når strøet er brukt, går karbonet tilbake til jorda.",
   problem: {
@@ -97,7 +100,7 @@ const no = {
     tekst:
       "Pyrolyse, porestruktur og overflatekjemi. Se hvordan et tre blir til et materiale som skal fange ammoniakk, lag for lag.",
     knapp: "Utforsk teknologien",
-    merke: "Pyrolyse · ca. 600 °C",
+    merke: "Fem lag · fra tre til strø",
   },
   prosess: {
     nr: "04",
@@ -134,17 +137,6 @@ const no = {
       },
     ] as Steg[],
   },
-  kunder: {
-    nr: "05",
-    etikett: "For hvem",
-    tittel: "Laget for stallen.",
-    liste: [
-      { navn: "Hønsehus", tekst: "Lukt og ammoniakk er et kjent problem i hønsehus." },
-      { navn: "Rideskoler", tekst: "Mange hester, mye strø og mange folk i stallen hver dag." },
-      { navn: "Private staller", tekst: "Hesteeiere som vil ha et bedre stallmiljø." },
-      { navn: "Trav og galopp", tekst: "Større anlegg med høyt forbruk av strø." },
-    ],
-  },
   kontakt: {
     etikett: "Kontakt",
     tittel: "Vil du teste Sitka i stallen?",
@@ -170,6 +162,7 @@ const en: Innhold = {
     teknologi: "Technology",
     problem: "Problem and solution",
     baerekraft: "Sustainability",
+    forskning: "Research",
     kontakt: "Contact",
     menyKnapp: "Menu",
     lukk: "Close",
@@ -182,6 +175,7 @@ const en: Innhold = {
       "We turn an invasive tree species into biochar, designed to bind odour, moisture and ammonia in poultry houses and stables.",
     utforsk: "Explore the technology",
     kontakt: "Get in touch",
+    molekyl: "Ammonia, the gas the bedding is designed to bind",
     pause: "Pause motion",
     spill: "Play motion",
     scroll: "Scroll",
@@ -243,7 +237,7 @@ const en: Innhold = {
     tekst:
       "Pyrolysis, pore structure and surface chemistry. See how a tree becomes a material designed to capture ammonia, layer by layer.",
     knapp: "Explore the technology",
-    merke: "Pyrolysis · approx. 600 °C",
+    merke: "Five layers · from tree to bedding",
   },
   prosess: {
     nr: "04",
@@ -278,17 +272,6 @@ const en: Innhold = {
           "Used bedding can be composted and become a soil improver. The carbon in the biochar stays in the soil instead of escaping into the air.",
         bilde: "biokullIJord",
       },
-    ],
-  },
-  kunder: {
-    nr: "05",
-    etikett: "Who it's for",
-    tittel: "Made for the stable.",
-    liste: [
-      { navn: "Poultry houses", tekst: "Odour and ammonia are a well-known problem in poultry houses." },
-      { navn: "Riding schools", tekst: "Lots of horses, lots of bedding and lots of people in the stable every day." },
-      { navn: "Private stables", tekst: "Horse owners who want a better stable environment." },
-      { navn: "Racing stables", tekst: "Larger facilities that use a lot of bedding." },
     ],
   },
   kontakt: {

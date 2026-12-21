@@ -1,9 +1,9 @@
-// Siden «Bærekraft» på norsk og engelsk.
-// Her er tre interaktive figurer: trippel bunnlinje (tre ringer), karbonet (brenne/råtne/biokull)
-// og kretsløpet. Resten er vanlig tekst. Tekst med **stjerner** rundt blir fet skrift.
+// Siden «Bærekraft» på norsk og engelsk, i samme rolige stil som forsiden og teknologisiden.
+// Her er tre figurer du kan trykke på: trippel bunnlinje (tre ringer), karbonet (brenne/råtne/biokull)
+// og kretsløpet. Resten er vanlig tekst. Tekst med **stjerner** rundt blir uthevet.
 
 import type { Sprak } from "@/lib/sprak";
-import { Bilde, Faktaboks, KontaktBlokk, Rik, SideFooter, SideHeader } from "./Felles";
+import { Avsnitt, Bilde, BredtKapittel, Faktaboks, Kapittel, KontaktBlokk, Rik, SideFooter, SideHeader, SideTopp, stil } from "./Felles";
 import TrippelBunnlinje, { type TrippelTekst } from "./TrippelBunnlinje";
 import Karbonvalg, { type KarbonValg } from "./Karbonvalg";
 import Kretslop, { type KretslopSteg } from "./Kretslop";
@@ -343,26 +343,10 @@ const tekst: Record<Sprak, Tekst> = {
 // Fargene FN bruker for bærekraftsmål 12, 13 og 15
 const malFarge: Record<string, string> = { "12": "#BF8B2E", "13": "#3F7E44", "15": "#56C02B" };
 
-function Del({ id, kicker, tittel, children }: { id: string; kicker: string; tittel: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="scroll-mt-28 border-t border-off/10 py-20 md:py-28">
-      <p className="font-display text-xs uppercase tracking-[0.35em] text-red md:text-sm">{kicker}</p>
-      <h2 className="mt-4 max-w-4xl font-display text-4xl font-bold uppercase leading-[0.95] md:text-6xl">{tittel}</h2>
-      <div className="mt-10">{children}</div>
-    </section>
-  );
-}
-
-function Avsnitt({ avsnitt }: { avsnitt: string[] }) {
-  return (
-    <div className="space-y-6 text-lg leading-relaxed text-off/75 [&_strong]:font-semibold [&_strong]:text-off">
-      {avsnitt.map((a) => (
-        <p key={a}>
-          <Rik tekst={a} />
-        </p>
-      ))}
-    </div>
-  );
+// «01 · Trippel bunnlinje» blir til nummer («01») og etikett («Trippel bunnlinje»)
+function del(kicker: string) {
+  const [nr, ...resten] = kicker.split(" · ");
+  return { nr, kicker: resten.join(" · ") };
 }
 
 export default function BaerekraftSide({ lang }: { lang: Sprak }) {
@@ -371,81 +355,45 @@ export default function BaerekraftSide({ lang }: { lang: Sprak }) {
     <div className="min-h-svh overflow-x-clip bg-ink text-off">
       <SideHeader lang={lang} side="baerekraft" />
 
-      <main className="mx-auto max-w-6xl px-5 md:px-10">
+      <main>
         {/* toppen */}
-        <div className="relative py-16 md:py-24">
-          {/* årringer i bakgrunnen */}
-          <svg
-            viewBox="0 0 400 400"
-            className="pointer-events-none absolute -right-40 top-0 -z-0 w-[560px] opacity-[0.12] md:-right-24 md:w-[640px]"
-            aria-hidden="true"
-          >
-            {[190, 160, 132, 104, 78, 54, 32].map((r) => (
-              <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#E0201A" strokeWidth={r === 190 ? 4 : 2} />
+        <SideTopp kicker={t.kicker} tittel={t.tittel} ingress={t.ingress}>
+          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-off/10 pt-6">
+            {t.stikkord.map((s, i) => (
+              <li key={s} className={`flex items-center gap-3 ${stil.mono} text-off/60`}>
+                <span className="text-red">{String(i + 1).padStart(2, "0")}</span>
+                {s}
+              </li>
             ))}
-          </svg>
-          <div className="relative">
-            <p className="font-display text-xs uppercase tracking-[0.35em] text-red md:text-sm">{t.kicker}</p>
-            <h1 className="mt-6 font-display text-5xl font-bold uppercase leading-[0.92] sm:text-6xl md:text-8xl">
-              {t.tittel.map((l, i) => (
-                <span key={l} className={`block ${i === 1 ? "text-red" : ""}`}>
-                  {l}
-                </span>
-              ))}
-            </h1>
-            <p className="mt-8 max-w-2xl text-xl leading-relaxed text-off/75">{t.ingress}</p>
-            <ul className="mt-8 flex flex-wrap gap-2">
-              {t.stikkord.map((s) => (
-                <li key={s} className="rounded-full border border-red/50 bg-red/10 px-4 py-1.5 font-display text-sm uppercase tracking-[0.15em]">
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+          </ul>
+        </SideTopp>
 
         {/* 01 trippel bunnlinje */}
-        <Del id="trippel" kicker={t.trippel.kicker} tittel={t.trippel.tittel}>
-          <div className="max-w-3xl text-lg leading-relaxed text-off/75 [&_strong]:font-semibold [&_strong]:text-off">
-            <Rik tekst={t.trippel.ingress} />
-          </div>
-          <div className="mt-12">
-            <TrippelBunnlinje tekst={t.trippel.figur} />
-          </div>
-        </Del>
+        <BredtKapittel id="trippel" {...del(t.trippel.kicker)} tittel={t.trippel.tittel} ingress={<Rik tekst={t.trippel.ingress} />}>
+          <TrippelBunnlinje tekst={t.trippel.figur} />
+        </BredtKapittel>
 
         {/* 02 karbon */}
-        <Del id="karbon" kicker={t.karbon.kicker} tittel={t.karbon.tittel}>
-          <div className="grid gap-10 md:grid-cols-2">
-            <Avsnitt avsnitt={t.karbon.avsnitt} />
-            <Bilde navn="biokull" lang={lang} aspect="aspect-[4/3]" />
-          </div>
-          <div className="mt-12">
-            <Karbonvalg valg={t.karbon.valg} hint={t.karbon.hint} skala={t.karbon.skala} />
-          </div>
-          <div className="mt-10">
-            <Faktaboks tittel={t.karbon.fakta.tittel} punkter={t.karbon.fakta.punkter} />
-          </div>
-        </Del>
+        <Kapittel id="karbon" {...del(t.karbon.kicker)} tittel={t.karbon.tittel}>
+          <Avsnitt avsnitt={t.karbon.avsnitt} />
+          <Bilde navn="biokull" lang={lang} aspect="aspect-[3/2]" className="my-12" />
+          <Karbonvalg valg={t.karbon.valg} hint={t.karbon.hint} skala={t.karbon.skala} />
+          <Faktaboks tittel={t.karbon.fakta.tittel} punkter={t.karbon.fakta.punkter} className="mt-12" />
+        </Kapittel>
 
         {/* 03 nitrogen */}
-        <Del id="nitrogen" kicker={t.nitrogen.kicker} tittel={t.nitrogen.tittel}>
-          <div className="max-w-3xl">
-            <Avsnitt avsnitt={t.nitrogen.avsnitt} />
-          </div>
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
+        <Kapittel id="nitrogen" {...del(t.nitrogen.kicker)} tittel={t.nitrogen.tittel}>
+          <Avsnitt avsnitt={t.nitrogen.avsnitt} />
+          <div className="mt-12 grid gap-10 sm:grid-cols-2 sm:gap-8">
             {[
               { ...t.nitrogen.uten, god: false },
               { ...t.nitrogen.med, god: true },
             ].map((k) => (
-              <div
-                key={k.tittel}
-                className={`rounded-3xl border p-6 md:p-8 ${k.god ? "border-red bg-red/10" : "border-off/15 bg-off/[0.03]"}`}
-              >
+              <div key={k.tittel} className={`border-t pt-6 ${k.god ? "border-red" : "border-off/20"}`}>
                 <div className="flex items-center gap-4">
                   {/* NH₃-molekyl: rødt og fanget, eller grått og på vei ut */}
-                  <svg viewBox="0 0 64 64" className="h-14 w-14 shrink-0" aria-hidden="true">
-                    {k.god && <circle cx="32" cy="32" r="29" fill="none" stroke="#E0201A" strokeWidth="2" strokeDasharray="3 5" />}
+                  <svg viewBox="0 0 64 64" className="h-11 w-11 shrink-0" aria-hidden="true">
+                    {k.god && <circle cx="32" cy="32" r="29" fill="none" stroke="#E0201A" strokeWidth="1.5" strokeDasharray="3 5" />}
                     <circle cx="32" cy="30" r="9" fill={k.god ? "#E0201A" : "#F4EEEE"} fillOpacity={k.god ? 1 : 0.5} />
                     {[
                       [18, 40],
@@ -454,14 +402,14 @@ export default function BaerekraftSide({ lang }: { lang: Sprak }) {
                     ].map(([x, y]) => (
                       <circle key={`${x}${y}`} cx={x} cy={y} r="5" fill="#F4EEEE" fillOpacity={k.god ? 0.9 : 0.35} />
                     ))}
-                    {!k.god && <path d="M32 14 L32 4 M27 9 L32 4 L37 9" stroke="#F4EEEE" strokeOpacity="0.5" strokeWidth="2" fill="none" />}
+                    {!k.god && <path d="M32 14 L32 4 M27 9 L32 4 L37 9" stroke="#F4EEEE" strokeOpacity="0.5" strokeWidth="1.5" fill="none" />}
                   </svg>
-                  <h3 className="font-display text-2xl font-bold uppercase md:text-3xl">{k.tittel}</h3>
+                  <h3 className={stil.h3}>{k.tittel}</h3>
                 </div>
-                <ul className="mt-6 space-y-3">
+                <ul className="mt-5">
                   {k.punkter.map((p) => (
-                    <li key={p} className="flex gap-3 text-lg text-off/80">
-                      <span className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${k.god ? "bg-red" : "bg-off/40"}`} />
+                    <li key={p} className="flex gap-3 border-b border-off/10 py-3 font-tight text-[14px] leading-relaxed text-off/70 md:text-[15px]">
+                      <span className={`mt-[0.6em] block h-1.5 w-1.5 shrink-0 rounded-full ${k.god ? "bg-red" : "bg-off/35"}`} />
                       {p}
                     </li>
                   ))}
@@ -469,69 +417,50 @@ export default function BaerekraftSide({ lang }: { lang: Sprak }) {
               </div>
             ))}
           </div>
-        </Del>
+        </Kapittel>
 
         {/* 04 naturen */}
-        <Del id="natur" kicker={t.natur.kicker} tittel={t.natur.tittel}>
-          <div className="grid gap-10 md:grid-cols-2">
-            <div className="space-y-10">
-              <Avsnitt avsnitt={t.natur.avsnitt} />
-              <Faktaboks tittel={t.natur.fakta.tittel} punkter={t.natur.fakta.punkter} />
-            </div>
-            <Bilde navn="sitkagran" lang={lang} aspect="aspect-[3/4]" />
-          </div>
-        </Del>
+        <Kapittel id="natur" {...del(t.natur.kicker)} tittel={t.natur.tittel}>
+          <Avsnitt avsnitt={t.natur.avsnitt} />
+          <Bilde navn="sitkagran" lang={lang} aspect="aspect-[3/2]" className="my-12" />
+          <Faktaboks tittel={t.natur.fakta.tittel} punkter={t.natur.fakta.punkter} />
+        </Kapittel>
 
         {/* 05 kretsløpet */}
-        <Del id="kretslop" kicker={t.kretslop.kicker} tittel={t.kretslop.tittel}>
-          <p className="max-w-3xl text-lg leading-relaxed text-off/75">{t.kretslop.ingress}</p>
-          <div className="mt-12">
-            <Kretslop steg={t.kretslop.steg} hint={t.kretslop.hint} />
-          </div>
-          <div className="mt-12">
-            <Bilde navn="biokullIJord" lang={lang} aspect="aspect-[21/9]" />
-          </div>
-        </Del>
+        <BredtKapittel id="kretslop" {...del(t.kretslop.kicker)} tittel={t.kretslop.tittel} ingress={<p>{t.kretslop.ingress}</p>}>
+          <Kretslop steg={t.kretslop.steg} hint={t.kretslop.hint} />
+          <Bilde navn="biokullIJord" lang={lang} aspect="aspect-[21/9]" className="mt-16" />
+        </BredtKapittel>
 
         {/* 06 dyr og folk */}
-        <Del id="dyr" kicker={t.dyr.kicker} tittel={t.dyr.tittel}>
-          <div className="grid gap-4 md:grid-cols-3">
+        <BredtKapittel id="dyr" {...del(t.dyr.kicker)} tittel={t.dyr.tittel}>
+          <div className="grid gap-10 md:grid-cols-3 md:gap-10">
             {t.dyr.kort.map((k, i) => (
-              <div key={k.tittel} className="rounded-3xl border border-off/15 p-6 md:p-8">
-                <span className="font-display text-5xl font-bold text-red">0{i + 1}</span>
-                <h3 className="mt-4 font-display text-2xl uppercase tracking-wide">{k.tittel}</h3>
-                <p className="mt-3 text-off/70">{k.tekst}</p>
+              <div key={k.tittel} className="relative border-t border-off/15 pt-6">
+                <span className="absolute left-0 top-0 block h-px w-12 bg-red" />
+                <p className="font-mono text-[10px] tracking-[0.18em] text-off/40">0{i + 1}</p>
+                <h3 className={`mt-4 ${stil.h3}`}>{k.tittel}</h3>
+                <p className={`mt-3 ${stil.liten}`}>{k.tekst}</p>
               </div>
             ))}
           </div>
-          <div className="mt-10">
-            <Bilde navn="honer" lang={lang} aspect="aspect-[21/9]" position="center 70%" />
-          </div>
-        </Del>
+          <Bilde navn="honer" lang={lang} aspect="aspect-[21/9]" position="center 70%" className="mt-16" />
+        </BredtKapittel>
 
         {/* 07 FNs mål */}
-        <Del id="maal" kicker={t.mal.kicker} tittel={t.mal.tittel}>
-          <p className="max-w-3xl text-lg leading-relaxed text-off/75">{t.mal.ingress}</p>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <BredtKapittel id="maal" {...del(t.mal.kicker)} tittel={t.mal.tittel} ingress={<p>{t.mal.ingress}</p>}>
+          <div className="grid gap-4 md:grid-cols-3">
             {t.mal.liste.map((m) => (
               // FNs egne farger for målene
-              <div
-                key={m.nr}
-                className="relative flex flex-col overflow-hidden rounded-3xl p-6 text-white md:p-8"
-                style={{ backgroundColor: malFarge[m.nr] }}
-              >
-                <svg viewBox="0 0 100 100" className="pointer-events-none absolute -right-10 -top-10 w-44 opacity-20" aria-hidden="true">
-                  {[48, 38, 28, 18].map((r) => (
-                    <circle key={r} cx="50" cy="50" r={r} fill="none" stroke="white" strokeWidth="3" />
-                  ))}
-                </svg>
-                <span className="relative font-display text-7xl font-bold leading-none">{m.nr}</span>
-                <h3 className="relative mt-4 font-display text-2xl font-bold uppercase leading-tight">{m.navn}</h3>
-                <p className="relative mt-3 text-white/90">{m.tekst}</p>
+              <div key={m.nr} className="relative flex flex-col overflow-hidden rounded-md p-6 text-white md:p-7" style={{ backgroundColor: malFarge[m.nr] }}>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/80">{lang === "en" ? "Goal" : "Mål"}</span>
+                <span className="mt-3 font-tight text-6xl font-extralight leading-none tracking-[-0.03em]">{m.nr}</span>
+                <h3 className="mt-5 font-tight text-xl font-normal leading-tight">{m.navn}</h3>
+                <p className="mt-3 font-tight text-[14px] leading-relaxed text-white/90">{m.tekst}</p>
               </div>
             ))}
           </div>
-        </Del>
+        </BredtKapittel>
 
         <KontaktBlokk lang={lang} />
       </main>

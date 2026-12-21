@@ -20,7 +20,9 @@
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
+/* Alt litt mindre (rem-størrelser), så overskrifter og seksjoner får plass på skjermen */
 html {
+  font-size: 93.75%;
   background: var(--black);
   color: var(--off);
   scrollbar-width: thin;
@@ -39,14 +41,22 @@ body {
   color: var(--off);
 }
 
-/* Lenis (myk scrolling) */
-html.lenis,
-html.lenis body {
-  height: auto;
+/* Zoomet litt ut på PC (desember 2026): alt som er målt i rem blir mindre */
+@media (min-width: 768px) {
+  html {
+    font-size: 81.25%;
+  }
 }
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+
+/* Ingen animasjoner på nettsiden: alt står stille.
+   Farger kan fortsatt endre seg når du holder musa over en lenke, men uten overgang. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
 }
-.lenis.lenis-stopped {
-  overflow: clip;
+
+html {
+  scroll-behavior: auto;
 }

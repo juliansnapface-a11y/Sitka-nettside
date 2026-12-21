@@ -1,76 +1,41 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import dynamic from "next/dynamic";
 import { innhold } from "./innhold";
 import { useSprak } from "./Sprak";
 import { Etikett, Knapp } from "./ny/Animasjon";
 import { sider } from "@/lib/sprak";
 
-// Pyrolyse-filmen starter som et lite vindu og vokser til hele skjermen mens du scroller.
-// Så kommer teksten og knappen til teknologisiden.
+// 3D-skivene fra teknologisiden lastes bare i nettleseren
+const Skiver = dynamic(() => import("./teknologi/Smakebit"), { ssr: false });
+
+// Smakebit av teknologisiden: de fem skivene (står stille), med tekst og knapp til teknologisiden.
 export default function TeknologiGlimt() {
   const lang = useSprak();
   const t = innhold[lang].teknologi;
-  const ref = useRef<HTMLElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const clip = useTransform(
-    scrollYProgress,
-    [0, 0.55],
-    ["inset(22% 26% 22% 26% round 8px)", "inset(0% 0% 0% 0% round 0px)"],
-  );
-  const videoScale = useTransform(scrollYProgress, [0, 0.55], [1.25, 1]);
-  const tekstOpacity = useTransform(scrollYProgress, [0.5, 0.75], [0, 1]);
-  const tekstY = useTransform(scrollYProgress, [0.5, 0.75], [40, 0]);
-  const morke = useTransform(scrollYProgress, [0.4, 0.75], [0, 0.7]);
-
-  // Filmen spiller bare mens den er synlig
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {});
-      else v.pause();
-    });
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
 
   return (
-    <section ref={ref} id="teknologi" className="relative h-[220vh] border-t border-off/10 bg-ink">
-      <div className="sticky top-0 h-svh overflow-hidden">
-        <motion.div style={{ clipPath: clip }} className="absolute inset-0">
-          <motion.video
-            ref={video}
-            style={{ scale: videoScale }}
-            className="h-full w-full object-cover"
-            src="/media/pyrolyse.mp4"
-            poster="/media/pyrolyse-poster.jpg"
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden
-          />
-          <motion.div style={{ opacity: morke }} className="absolute inset-0 bg-ink" />
-        </motion.div>
-
-        <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto flex max-w-[1440px] justify-between px-5 pt-24 md:px-10 md:pt-28">
+    <section id="teknologi" className="border-t border-off/10 bg-ink">
+      <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
+        <div className="flex justify-between">
           <Etikett nr={t.nr}>{t.etikett}</Etikett>
-          <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-off/45 md:block">{t.merke}</span>
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-off/45 md:block">{t.merke}</span>
         </div>
 
-        <motion.div
-          style={{ opacity: tekstOpacity, y: tekstY }}
-          className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-16 md:px-10 md:pb-24"
-        >
-          <h2 className="max-w-3xl font-tight text-[clamp(2.2rem,5.2vw,5.5rem)] font-light leading-[1.02] tracking-[-0.035em]">{t.tittel}</h2>
-          <p className="mt-6 max-w-md font-tight text-base leading-relaxed text-off/70 md:text-[17px]">{t.tekst}</p>
-          <Knapp href={sider.teknologi[lang]} className="mt-8">
-            {t.knapp}
-          </Knapp>
-        </motion.div>
+        <div className="mt-10 grid items-center gap-8 md:mt-12 md:grid-cols-12 md:gap-10">
+          <div className="relative h-[46svh] min-h-[300px] md:col-span-7 md:h-[60svh] md:max-h-[560px]" aria-hidden>
+            {/* svak rød glød bak skivene */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-red/12 blur-[100px]" />
+            <Skiver />
+          </div>
+          <div className="md:col-span-5">
+            <h2 className="font-tight text-[clamp(1.8rem,3.4vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em]">{t.tittel}</h2>
+            <p className="mt-5 max-w-md font-tight text-[14px] leading-relaxed text-off/65 md:text-base">{t.tekst}</p>
+            <Knapp href={sider.teknologi[lang]} className="mt-7">
+              {t.knapp}
+            </Knapp>
+          </div>
+        </div>
       </div>
     </section>
   );

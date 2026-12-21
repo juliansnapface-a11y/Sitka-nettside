@@ -4,7 +4,7 @@
 // Prikkene er karbon. De starter i treet og flytter seg til lufta eller ned i jorda.
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 
 export type KarbonValg = { id: string; navn: string; tid: string; tekst: string; lagret: number };
 
@@ -27,19 +27,19 @@ function mal(id: string, i: number) {
 
 export default function Karbonvalg({ valg, hint, skala }: { valg: KarbonValg[]; hint: string; skala: string }) {
   const [aktiv, setAktiv] = useState(valg.length - 1);
-  const rolig = useReducedMotion();
+  const rolig = true; // ingen animasjon på nettsiden
   const v = valg[aktiv];
 
   return (
-    <div className="rounded-3xl border border-off/10 bg-[#140909] p-5 md:p-8">
+    <div className="rounded-md border border-off/10 bg-off/[0.02] p-5 md:p-8">
       <div className="flex flex-wrap gap-2" role="group" aria-label={hint}>
         {valg.map((o, i) => (
           <button
             key={o.id}
             onClick={() => setAktiv(i)}
             aria-pressed={aktiv === i}
-            className={`rounded-full border px-4 py-2 font-display text-sm uppercase tracking-[0.15em] transition-colors ${
-              aktiv === i ? "border-red bg-red text-off" : "border-off/20 text-off/70 hover:border-red hover:text-off"
+            className={`rounded-full border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors ${
+              aktiv === i ? "border-off bg-off text-ink" : "border-off/20 text-off/60 hover:border-off/50 hover:text-off"
             }`}
           >
             {o.navn}
@@ -56,10 +56,10 @@ export default function Karbonvalg({ valg, hint, skala }: { valg: KarbonValg[]; 
             </linearGradient>
           </defs>
           {/* luft og jord */}
-          <text x="14" y="22" fill={OFF} fillOpacity="0.35" fontSize="11" letterSpacing="2" style={{ fontFamily: "var(--font-oswald)" }}>
+          <text x="14" y="22" fill={OFF} fillOpacity="0.35" fontSize="11" letterSpacing="2" style={{ fontFamily: "var(--font-plex-mono)" }}>
             CO₂
           </text>
-          <rect x="0" y="185" width="400" height="85" rx="10" fill="url(#kv-jord)" />
+          <rect x="0" y="185" width="400" height="85" rx="4" fill="url(#kv-jord)" />
           <line x1="0" y1="185" x2="400" y2="185" stroke={OFF} strokeOpacity="0.2" />
           {/* treet */}
           <rect x="196" y="140" width="8" height="45" fill={OFF} fillOpacity="0.25" />
@@ -73,7 +73,7 @@ export default function Karbonvalg({ valg, hint, skala }: { valg: KarbonValg[]; 
                   key={i}
                   r={5}
                   fill={m.y > 185 ? RED : OFF}
-                  initial={{ cx: p.x, cy: p.y, opacity: 0.9 }}
+                  initial={false}
                   animate={{ cx: m.x, cy: m.y, opacity: m.y > 185 ? 1 : 0.45 }}
                   transition={rolig ? { duration: 0 } : { duration: v.id === "ratne" ? 2.4 : 1.4, delay: i * 0.04, ease }}
                 />
@@ -86,18 +86,18 @@ export default function Karbonvalg({ valg, hint, skala }: { valg: KarbonValg[]; 
           <AnimatePresence mode="wait">
             <motion.div
               key={v.id}
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.35 }}
             >
-              <p className="font-display text-xs uppercase tracking-[0.3em] text-red">{v.tid}</p>
-              <p className="mt-3 text-lg leading-relaxed text-off/80">{v.tekst}</p>
-              <p className="mt-6 text-xs uppercase tracking-[0.2em] text-off/40">{skala}</p>
-              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-off/10">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-red">{v.tid}</p>
+              <p className="mt-3 font-tight text-[15px] leading-relaxed text-off/75 md:text-base">{v.tekst}</p>
+              <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-off/40">{skala}</p>
+              <div className="mt-3 h-[3px] w-full overflow-hidden rounded-full bg-off/10">
                 <motion.div
                   className="h-full rounded-full bg-red"
-                  initial={{ width: 0 }}
+                  initial={false}
                   animate={{ width: `${v.lagret}%` }}
                   transition={{ duration: 1, ease }}
                 />
@@ -106,7 +106,7 @@ export default function Karbonvalg({ valg, hint, skala }: { valg: KarbonValg[]; 
           </AnimatePresence>
         </div>
       </div>
-      <p className="mt-4 text-center font-display text-xs uppercase tracking-[0.3em] text-off/40">{hint}</p>
+      <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-off/40">{hint}</p>
     </div>
   );
 }
