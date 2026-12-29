@@ -4,9 +4,9 @@ import { sprakLenkerEn } from "@/lib/sprak";
 
 // The front page in English. Text lives in components/innhold.ts (under «en»)
 
-const title = "Sitka – Sustainable biochar bedding from Sitka spruce";
+const title = "Sitka – Biochar bedding additive from Sitka spruce";
 const description =
-  "Sitka makes sustainable bedding and bedding additives with biochar from invasive Sitka spruce. Designed to bind ammonia, odour and moisture in barns, stables and poultry houses.";
+  "Sitka makes a biochar bedding additive from invasive Sitka spruce that you mix into your own bedding. Designed to bind ammonia, odour and moisture in stables.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

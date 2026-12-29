@@ -12,17 +12,20 @@ export const nettstedUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://sitka-n
 export const nettstedNavn = "Sitka";
 
 // Tittelen som vises som blå lenke i Google (hold den under ca. 60 tegn)
-export const forsideTittel = "Sitka – Bærekraftig strø med biokull fra sitkagran";
+export const forsideTittel = "Sitka – Strøtilskudd med biokull fra sitkagran";
 
 // Teksten som vises under lenken i Google (hold den under ca. 160 tegn)
 export const forsideBeskrivelse =
-  "Sitka lager bærekraftig strø og strømiddel med biokull (biochar) fra sitkagran. Skal binde ammoniakk, lukt og fukt i fjøs, stall og hønsehus.";
+  "Sitka lager strøtilskudd av biokull (biochar) fra sitkagran, som du blander inn i strøet du har. Skal binde ammoniakk, lukt og fukt i stall og hønsehus.";
 
 // Søkeord. Google bruker dem lite selv, men de gjør det tydelig hva siden handler om.
 export const sokeord = [
   "biokull",
   "biochar",
   "biokull strø",
+  "biokull til strø",
+  "strøtilskudd",
+  "tilsetning til strø",
   "strø",
   "strømiddel",
   "bærekraftig strø",

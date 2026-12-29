@@ -8,7 +8,7 @@ import { sprakLenkerEn } from "@/lib/sprak";
 export const metadata: Metadata = {
   title: "Sustainability: carbon, nitrogen and the cycle",
   description:
-    "How biochar bedding made from Sitka spruce is designed to store carbon, keep nitrogen, remove an invasive species and become fertiliser. The triple bottom line: planet, people and profit.",
+    "How biochar from Sitka spruce, mixed into the bedding, is designed to store carbon, keep nitrogen, remove an invasive species and become fertiliser. The triple bottom line: planet, people and profit.",
   alternates: sprakLenkerEn("baerekraft"),
   openGraph: {
     title: "Sustainability | Sitka",

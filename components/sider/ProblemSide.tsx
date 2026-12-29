@@ -22,7 +22,7 @@ type Tekst = {
 
 const tekst: Record<Sprak, Tekst> = {
   no: {
-    kicker: "Strø med biokull, grundig forklart",
+    kicker: "Biokull i strøet, grundig forklart",
     tittelA: "Problemet",
     tittelB: "og løsningen.",
     ingress:
@@ -118,17 +118,17 @@ const tekst: Record<Sprak, Tekst> = {
         id: "stro",
         nr: "04",
         kicker: "Løsningen",
-        tittel: "Strø med biokull",
+        tittel: "Et tilskudd til strøet",
         blokker: [
           {
             type: "p",
             tekst:
-              "Sitka blander biokull fra sitkagran med **flis**. Flisen gir et mykt og tørt underlag, slik vanlig strø gjør. Biokullet skal gjøre jobben vanlig flis ikke klarer så godt: binde fukt og ammoniakk før det havner i lufta.",
+              "Sitka er et **strøtilskudd**, ikke et ferdig strø. Vi lager biokull av sitkagran, og du blander det selv inn i strøet du allerede bruker, for eksempel **flis**. Flisen gir fortsatt et mykt og tørt underlag, slik den alltid har gjort. Biokullet skal gjøre jobben vanlig flis ikke klarer så godt: binde fukt og ammoniakk før det havner i lufta.",
           },
           { type: "bilde", navn: "flis" },
           {
             type: "fakta",
-            tittel: "Det strøet skal gi",
+            tittel: "Det tilskuddet skal gi",
             punkter: [
               "Mindre stikkende lukt og bedre luft for dyr og folk.",
               "Et tørrere underlag som er bedre for bein, hover og føtter.",
@@ -138,7 +138,7 @@ const tekst: Record<Sprak, Tekst> = {
           {
             type: "p",
             tekst:
-              "Strøet kan brukes alene, eller som en tilsetning i strøet staller og hønsehus allerede bruker. Vi har ikke testet strøet i en ekte stall ennå. Det er neste steg, og vi vil gjerne høre fra deg som har en stall eller et hønsehus.",
+              "Fordi du blander det inn selv, trenger du ikke bytte strø. Du beholder flisen eller sponen du er vant med, og tilsetter biokullet. Vi har ikke testet det i en ekte stall ennå. Det er neste steg, og vi vil gjerne høre fra deg som har en stall eller et hønsehus.",
           },
         ],
       },
@@ -159,13 +159,13 @@ const tekst: Record<Sprak, Tekst> = {
             tekst:
               "Karbonet i biokullet blir liggende i jorda svært lenge. Slik ender et tre som var et problem i naturen, som karbon lagret i jorda, etter å ha gjort nytte i stallen på veien.",
           },
-          { type: "steg", punkter: ["Sitkagran fjernes", "Pyrolyse til biokull", "Strø i stallen", "Kompost og jord"] },
+          { type: "steg", punkter: ["Sitkagran fjernes", "Pyrolyse til biokull", "Blandes inn i strøet", "Kompost og jord"] },
         ],
       },
     ],
   },
   en: {
-    kicker: "Biochar bedding, explained in depth",
+    kicker: "Biochar in bedding, explained in depth",
     tittelA: "The problem",
     tittelB: "and the solution.",
     ingress:
@@ -261,17 +261,17 @@ const tekst: Record<Sprak, Tekst> = {
         id: "stro",
         nr: "04",
         kicker: "The solution",
-        tittel: "Biochar bedding",
+        tittel: "An additive for your bedding",
         blokker: [
           {
             type: "p",
             tekst:
-              "Sitka mixes biochar from Sitka spruce with **wood shavings**. The shavings give a soft, dry base, just like regular bedding. The biochar is meant to do what plain shavings can't do as well: bind moisture and ammonia before it reaches the air.",
+              "Sitka is a **bedding additive**, not a ready-made bedding. We make biochar from Sitka spruce, and you mix it into the bedding you already use yourself, such as **wood shavings**. The shavings still give a soft, dry base, just as they always have. The biochar is meant to do what plain shavings can't do as well: bind moisture and ammonia before it reaches the air.",
           },
           { type: "bilde", navn: "flis" },
           {
             type: "fakta",
-            tittel: "What the bedding should deliver",
+            tittel: "What the additive should deliver",
             punkter: [
               "Less stinging odour and better air for animals and people.",
               "A drier surface that is better for legs, hooves and feet.",
@@ -281,7 +281,7 @@ const tekst: Record<Sprak, Tekst> = {
           {
             type: "p",
             tekst:
-              "The bedding can be used on its own, or as an additive to the bedding stables and poultry houses already use. We have not tested it in a real stable yet. That is the next step, and we would love to hear from you if you have a stable or a poultry house.",
+              "Because you mix it in yourself, there is no need to switch bedding. You keep the shavings or sawdust you are used to, and add the biochar. We have not tested it in a real stable yet. That is the next step, and we would love to hear from you if you have a stable or a poultry house.",
           },
         ],
       },
@@ -302,7 +302,7 @@ const tekst: Record<Sprak, Tekst> = {
             tekst:
               "The carbon in the biochar stays in the soil for a very long time. That is how a tree that was a problem in nature ends up as carbon stored in the soil, after doing a useful job in the stable along the way.",
           },
-          { type: "steg", punkter: ["Sitka spruce is removed", "Pyrolysis into biochar", "Bedding in the stable", "Compost and soil"] },
+          { type: "steg", punkter: ["Sitka spruce is removed", "Pyrolysis into biochar", "Mixed into the bedding", "Compost and soil"] },
         ],
       },
     ],

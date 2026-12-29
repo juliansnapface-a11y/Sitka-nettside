@@ -16,7 +16,7 @@ export default function StrukturertData() {
         email: kontakt.epost,
         description: forsideBeskrivelse,
         areaServed: "NO",
-        knowsAbout: ["Biokull", "Biochar", "Strø", "Strømiddel", "Sitkagran", "Fjørfe", "Ammoniakk", "Jordforbedring"],
+        knowsAbout: ["Biokull", "Biochar", "Strø", "Strøtilskudd", "Strømiddel", "Sitkagran", "Fjørfe", "Ammoniakk", "Jordforbedring"],
       },
       {
         "@type": "WebSite",
