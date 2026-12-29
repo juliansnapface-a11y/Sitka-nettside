@@ -8,7 +8,7 @@ import { sprakLenker } from "@/lib/sprak";
 export const metadata: Metadata = {
   title: "Teknologi: pyrolyse, porestruktur og ammoniakk",
   description:
-    "Slik virker Sitka-strø: pyrolyse av sitkagran, biokullets porestruktur, kjemien bak ammoniakk og ammonium, og karbon som blir liggende i jorda.",
+    "Slik virker Sitka strøtilskudd: pyrolyse av sitkagran, biokullets porestruktur, kjemien bak ammoniakk og ammonium, og karbon som blir liggende i jorda.",
   alternates: sprakLenker("teknologi"),
   openGraph: {
     title: "Teknologi | Sitka",

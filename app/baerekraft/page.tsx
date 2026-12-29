@@ -8,7 +8,7 @@ import { sprakLenker } from "@/lib/sprak";
 export const metadata: Metadata = {
   title: "Bærekraft: karbon, nitrogen og kretsløp",
   description:
-    "Hvordan strø med biokull fra sitkagran skal lagre karbon, ta vare på nitrogenet, fjerne en fremmed art og bli til gjødsel. Trippel bunnlinje: miljø, mennesker og økonomi.",
+    "Hvordan biokull fra sitkagran, blandet inn i strøet, skal lagre karbon, ta vare på nitrogenet, fjerne en fremmed art og bli til gjødsel. Trippel bunnlinje: miljø, mennesker og økonomi.",
   alternates: sprakLenker("baerekraft"),
   openGraph: {
     title: "Bærekraft | Sitka",

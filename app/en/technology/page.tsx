@@ -8,7 +8,7 @@ import { sprakLenkerEn } from "@/lib/sprak";
 export const metadata: Metadata = {
   title: "Technology: pyrolysis, pore structure and ammonia",
   description:
-    "How Sitka bedding works: pyrolysis of Sitka spruce, the pore structure of biochar, the chemistry of ammonia and ammonium, and carbon that stays in the soil.",
+    "How the Sitka bedding additive works: pyrolysis of Sitka spruce, the pore structure of biochar, the chemistry of ammonia and ammonium, and carbon that stays in the soil.",
   alternates: sprakLenkerEn("teknologi"),
   openGraph: {
     title: "Technology | Sitka",

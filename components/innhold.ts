@@ -29,22 +29,22 @@ const no = {
     menyKnapp: "Meny",
     lukk: "Lukk",
   },
-  preloader: "Sitka · Bærekraftig strø",
+  preloader: "Sitka · Bærekraftig strøtilskudd",
   hero: {
-    etikett: "Strøprodukt for hønsehus og stall",
-    tittel: ["Strø med biokull", "fra sitkagran."],
-    ingress: "Vi gjør en fremmed tresort om til biokull som skal binde lukt, fukt og ammoniakk i hønsehus og staller.",
+    etikett: "Strøtilskudd for hønsehus og stall",
+    tittel: ["Biokull til strøet,", "fra sitkagran."],
+    ingress: "Vi gjør en fremmed tresort om til biokull. Du blander det selv inn i strøet du allerede bruker, og der skal det binde lukt, fukt og ammoniakk.",
     utforsk: "Utforsk teknologien",
     kontakt: "Ta kontakt",
     // forklaringen nederst til høyre ved filmen av molekylet
-    molekyl: "Ammoniakk, gassen strøet skal binde",
+    molekyl: "Ammoniakk, gassen biokullet skal binde",
     pause: "Pause bevegelse",
     spill: "Start bevegelse",
     scroll: "Scroll",
   },
   // Den store teksten rett under toppen
   intro:
-    "Sitkagran er et fremmed treslag som tar over norsk natur. Vi gjør det om til biokull, et porøst karbonmateriale som skal binde lukt, fukt og ammoniakk i stallen. Når strøet er brukt, går karbonet tilbake til jorda.",
+    "Sitkagran er et fremmed treslag som tar over norsk natur. Vi gjør det om til biokull, et porøst karbonmateriale du blander inn i strøet du allerede bruker. Der skal det binde lukt, fukt og ammoniakk. Når strøet er brukt, går karbonet tilbake til jorda.",
   problem: {
     nr: "01",
     etikett: "Problemet",
@@ -68,12 +68,12 @@ const no = {
   losning: {
     nr: "02",
     etikett: "Løsningen",
-    tittel: "Strø med biokull.",
+    tittel: "Et tilskudd til strøet.",
     tekst:
-      "Vi blander biokull fra sitkagran med flis. Biokullet skal fungere som en svamp i strøet og fange opp det som ellers ville lukte og fordampe.",
-    flis: "Treflis",
-    biokull: "Biokull",
-    resultat: "Sitka-strø",
+      "Sitka er ikke et ferdig strø. Det er biokull fra sitkagran som du selv blander inn i strøet du allerede bruker, for eksempel flis eller spon. Biokullet skal fungere som en svamp i strøet og fange opp det som ellers ville lukte og fordampe.",
+    flis: "Strøet du bruker i dag",
+    biokull: "Sitka strøtilskudd",
+    resultat: "strø med biokull",
     lesMer: "Les mer om løsningen",
     kort: [
       {
@@ -106,7 +106,7 @@ const no = {
     nr: "04",
     etikett: "Prosessen",
     tittel: "Fra problem til ressurs.",
-    ingress: "Fire steg fra en uønsket gran til et strø som gjør stallen bedre, og så tilbake til jorda.",
+    ingress: "Fire steg fra en uønsket gran til et strøtilskudd som gjør stallen bedre, og så tilbake til jorda.",
     steg: [
       {
         nr: "01",
@@ -124,8 +124,8 @@ const no = {
       },
       {
         nr: "03",
-        tittel: "Blandes til strø",
-        tekst: "Biokullet blandes med flis. Resultatet er et strø for hønsehus og staller.",
+        tittel: "Blandes inn i strøet",
+        tekst: "Du blander biokullet inn i strøet du allerede bruker i hønsehuset eller stallen, for eksempel flis. Du trenger ikke bytte strø.",
         bilde: "flis",
       },
       {
@@ -150,7 +150,7 @@ const no = {
     kontakt: "Kontakt",
     sprak: "Språk",
     tilToppen: "Til toppen",
-    slagord: "Bærekraftig strø med biokull fra sitkagran.",
+    slagord: "Bærekraftig strøtilskudd med biokull fra sitkagran.",
   },
   foto: "Foto",
 };
@@ -167,21 +167,21 @@ const en: Innhold = {
     menyKnapp: "Menu",
     lukk: "Close",
   },
-  preloader: "Sitka · Sustainable bedding",
+  preloader: "Sitka · Sustainable bedding additive",
   hero: {
-    etikett: "Bedding for poultry houses and stables",
-    tittel: ["Biochar bedding", "from Sitka spruce."],
+    etikett: "Bedding additive for poultry houses and stables",
+    tittel: ["Spruce biochar", "for your bedding."],
     ingress:
-      "We turn an invasive tree species into biochar, designed to bind odour, moisture and ammonia in poultry houses and stables.",
+      "We turn an invasive tree species into biochar. You mix it into the bedding you already use, where it is designed to bind odour, moisture and ammonia.",
     utforsk: "Explore the technology",
     kontakt: "Get in touch",
-    molekyl: "Ammonia, the gas the bedding is designed to bind",
+    molekyl: "Ammonia, the gas the biochar is designed to bind",
     pause: "Pause motion",
     spill: "Play motion",
     scroll: "Scroll",
   },
   intro:
-    "Sitka spruce is an invasive tree that is taking over Norwegian nature. We turn it into biochar, a porous carbon material designed to bind odour, moisture and ammonia in the stable. Once the bedding is used, the carbon goes back to the soil.",
+    "Sitka spruce is an invasive tree that is taking over Norwegian nature. We turn it into biochar, a porous carbon material you mix into the bedding you already use. There it is designed to bind odour, moisture and ammonia. Once the bedding is used, the carbon goes back to the soil.",
   problem: {
     nr: "01",
     etikett: "The problem",
@@ -205,12 +205,12 @@ const en: Innhold = {
   losning: {
     nr: "02",
     etikett: "The solution",
-    tittel: "Bedding with biochar.",
+    tittel: "An additive for your bedding.",
     tekst:
-      "We mix biochar made from Sitka spruce with wood shavings. The biochar is meant to work like a sponge in the bedding, capturing what would otherwise smell and evaporate.",
-    flis: "Wood shavings",
-    biokull: "Biochar",
-    resultat: "Sitka bedding",
+      "Sitka is not a ready-made bedding. It is biochar made from Sitka spruce that you mix into the bedding you already use yourself, such as wood shavings or sawdust. The biochar is meant to work like a sponge in the bedding, capturing what would otherwise smell and evaporate.",
+    flis: "The bedding you use today",
+    biokull: "Sitka bedding additive",
+    resultat: "bedding with biochar",
     lesMer: "More about the solution",
     kort: [
       {
@@ -243,7 +243,7 @@ const en: Innhold = {
     nr: "04",
     etikett: "The process",
     tittel: "From problem to resource.",
-    ingress: "Four steps from an unwanted spruce to bedding that makes the stable better, and then back to the soil.",
+    ingress: "Four steps from an unwanted spruce to a bedding additive that makes the stable better, and then back to the soil.",
     steg: [
       {
         nr: "01",
@@ -261,8 +261,8 @@ const en: Innhold = {
       },
       {
         nr: "03",
-        tittel: "Mixed into bedding",
-        tekst: "The biochar is mixed with wood shavings. The result is a bedding for poultry houses and stables.",
+        tittel: "Mixed into the bedding",
+        tekst: "You mix the biochar into the bedding you already use in the poultry house or stable, such as wood shavings. No need to switch bedding.",
         bilde: "flis",
       },
       {
@@ -287,7 +287,7 @@ const en: Innhold = {
     kontakt: "Contact",
     sprak: "Language",
     tilToppen: "Back to top",
-    slagord: "Sustainable bedding with biochar from Sitka spruce.",
+    slagord: "Sustainable bedding additive with biochar from Sitka spruce.",
   },
   foto: "Photo",
 };

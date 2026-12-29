@@ -41,7 +41,7 @@ const tekst: Record<Sprak, Tekst> = {
     kicker: "Bærekraft",
     tittel: ["Bra for naturen.", "Bra for stallen.", "Bra for jorda."],
     ingress:
-      "Sitka er laget for å gjøre nytte flere ganger. Vi tar en fremmed tresort ut av norsk natur, gjør den om til biokull, bruker den som strø i stallen og sender den videre som gjødsel til jorda. Her er alt om hvorfor vi mener det er bærekraftig.",
+      "Sitka er laget for å gjøre nytte flere ganger. Vi tar en fremmed tresort ut av norsk natur og gjør den om til biokull. Biokullet blandes inn i strøet i stallen, og etterpå går det videre som gjødsel til jorda. Her er alt om hvorfor vi mener det er bærekraftig.",
     stikkord: ["Lagrer karbon", "Tar vare på nitrogen", "Sirkulært", "Fjerner en fremmed art", "Bedre luft"],
     trippel: {
       kicker: "01 · Trippel bunnlinje",
@@ -88,7 +88,7 @@ const tekst: Record<Sprak, Tekst> = {
               { tittel: "Råvare som ellers går til spille", tekst: "Mye fjernet sitkagran blir brent eller blir liggende. Vi vil gjøre den om til et produkt." },
               { tittel: "Strø som skal vare lenger", tekst: "Målet er at strøet holder seg tørt lenger, så det må skiftes sjeldnere." },
               { tittel: "Mer verdifull gjødsel", tekst: "Mer nitrogen i gjødsla kan bety at bonden trenger mindre kunstgjødsel." },
-              { tittel: "Gjør nytte tre ganger", tekst: "Samme materiale fjerner et problem, brukes som strø og blir til slutt gjødsel." },
+              { tittel: "Gjør nytte tre ganger", tekst: "Samme materiale fjerner et problem, gjør strøet bedre og blir til slutt gjødsel." },
             ],
           },
         ],
@@ -162,7 +162,7 @@ const tekst: Record<Sprak, Tekst> = {
       steg: [
         { tittel: "Sitkagran fjernes", tekst: "Trær fra steder der de skal fjernes uansett, for å gi naturen plass igjen." },
         { tittel: "Pyrolyse", tekst: "Treet varmes opp nesten uten oksygen og blir til biokull. Karbonet låses fast." },
-        { tittel: "Strø i stallen", tekst: "Biokullet blandes med flis til strø. Det skal binde ammoniakk og fukt." },
+        { tittel: "Strø i stallen", tekst: "Biokullet blandes inn i strøet stallen allerede bruker, for eksempel flis. Det skal binde ammoniakk og fukt." },
         { tittel: "Kompost og gjødsel", tekst: "Det brukte strøet, med møkk og nitrogen, komposteres til gjødsel." },
         { tittel: "Ny jord", tekst: "Gjødsla spres på jordet. Biokullet blir i jorda, holder på vann og næring og lagrer karbon." },
       ],
@@ -192,7 +192,7 @@ const tekst: Record<Sprak, Tekst> = {
     kicker: "Sustainability",
     tittel: ["Good for nature.", "Good for the stable.", "Good for the soil."],
     ingress:
-      "Sitka is designed to be useful more than once. We take an invasive tree out of Norwegian nature, turn it into biochar, use it as bedding in the stable and pass it on as fertiliser for the soil. Here is everything about why we think this is sustainable.",
+      "Sitka is designed to be useful more than once. We take an invasive tree out of Norwegian nature and turn it into biochar. The biochar is mixed into the bedding in the stable, and afterwards it moves on as fertiliser for the soil. Here is everything about why we think this is sustainable.",
     stikkord: ["Stores carbon", "Keeps nitrogen", "Circular", "Removes an invasive species", "Cleaner air"],
     trippel: {
       kicker: "01 · Triple bottom line",
@@ -239,7 +239,7 @@ const tekst: Record<Sprak, Tekst> = {
               { tittel: "A resource that would go to waste", tekst: "Much of the Sitka spruce that is removed is burned or left to rot. We want to turn it into a product." },
               { tittel: "Bedding that should last longer", tekst: "The goal is for the bedding to stay dry for longer, so it needs changing less often." },
               { tittel: "More valuable manure", tekst: "More nitrogen in the manure could mean farmers need less artificial fertiliser." },
-              { tittel: "Useful three times", tekst: "The same material removes a problem, works as bedding and finally becomes fertiliser." },
+              { tittel: "Useful three times", tekst: "The same material removes a problem, improves the bedding and finally becomes fertiliser." },
             ],
           },
         ],
@@ -313,7 +313,7 @@ const tekst: Record<Sprak, Tekst> = {
       steg: [
         { tittel: "Spruce removed", tekst: "Trees from places where they are being removed anyway, to give nature its space back." },
         { tittel: "Pyrolysis", tekst: "The wood is heated with almost no oxygen and becomes biochar. The carbon is locked in." },
-        { tittel: "Stable bedding", tekst: "The biochar is mixed with wood shavings into bedding. It is meant to bind ammonia and moisture." },
+        { tittel: "Stable bedding", tekst: "The biochar is mixed into the bedding the stable already uses, such as wood shavings. It is meant to bind ammonia and moisture." },
         { tittel: "Compost and fertiliser", tekst: "The used bedding, with manure and nitrogen, is composted into fertiliser." },
         { tittel: "New soil", tekst: "The fertiliser is spread on the field. The biochar stays in the soil, holds water and nutrients, and stores carbon." },
       ],

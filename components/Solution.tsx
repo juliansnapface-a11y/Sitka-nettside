@@ -8,7 +8,7 @@ import { Etikett, Linjer, Tone, ease } from "./ny/Animasjon";
 import Foto from "./ny/Foto";
 import { sider } from "@/lib/sprak";
 
-// Løsningen: flis + biokull = Sitka-strø, og tre punkter med tynne streker over (som en teknisk oversikt)
+// Løsningen: strøet kunden har + Sitka strøtilskudd = strø med biokull, og tre punkter med tynne streker over (som en teknisk oversikt)
 export default function Solution() {
   const lang = useSprak();
   const t = innhold[lang].losning;
@@ -30,7 +30,7 @@ export default function Solution() {
           </Tone>
         </div>
 
-        {/* flis + biokull = Sitka-strø */}
+        {/* strøet du har + Sitka strøtilskudd = strø med biokull */}
         <div className="mt-16 grid grid-cols-2 gap-4 md:mt-16 md:gap-6">
           <div>
             <Foto navn="flis" ramme="aspect-[4/3]" sizes="(min-width: 768px) 45vw, 50vw" />

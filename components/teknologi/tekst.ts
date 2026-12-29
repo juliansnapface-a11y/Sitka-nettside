@@ -10,11 +10,11 @@ const no = {
   hero: {
     etikett: "Teknologi",
     tittel: ["Biokull, konstruert", "for stallen."],
-    ingress: "Fra lignocellulose til et porøst karbonskjelett. Slik skal Sitka-strø fange ammoniakken der den dannes.",
+    ingress: "Fra lignocellulose til et porøst karbonskjelett. Slik skal biokullet fange ammoniakken der den dannes.",
     scroll: "Scroll",
   },
   intro:
-    "Sitka-strø er et komposittmateriale. Flis av sitkagran gir struktur og drenering. Biokull fra den samme råvaren gir et porøst karbonskjelett med en stor indre overflate. Sammen skal de holde på fukt og binde nitrogen i stallen, i stedet for at det fordamper som ammoniakk.",
+    "Sitka er et strøtilskudd av biokull fra sitkagran. Biokullet er et porøst karbonskjelett med en stor indre overflate. Du blander det inn i strøet stallen allerede bruker, for eksempel flis, som gir struktur og drenering. Sammen skal de holde på fukt og binde nitrogen i stallen, i stedet for at det fordamper som ammoniakk.",
   anatomi: {
     nr: "01",
     etikett: "Anatomi",
@@ -53,9 +53,9 @@ const no = {
       {
         nr: "05",
         navn: "Strø",
-        tittel: "Sitka-strø",
+        tittel: "Blandet inn i strøet",
         tekst:
-          "Biokullet blandes med flis. Flisen gir et mykt og drenerende underlag. Biokullet skal virke der urin og møkk havner, før nitrogenet rekker å forsvinne som ammoniakk.",
+          "Biokullet blandes inn i strøet stallen allerede bruker, for eksempel flis. Flisen gir et mykt og drenerende underlag. Biokullet skal virke der urin og møkk havner, før nitrogenet rekker å forsvinne som ammoniakk.",
       },
     ],
   },
@@ -142,7 +142,7 @@ const no = {
     etikett: "Neste steg",
     tittel: "Fra teori til målinger.",
     tekst:
-      "Vi planlegger en test i en ekte stall. Strø med biokull skal sammenlignes med vanlig strø i en kontrollbinge, under like forhold.",
+      "Vi planlegger en test i en ekte stall. Vanlig strø med biokull blandet inn skal sammenlignes med vanlig strø uten biokull i en kontrollbinge, under like forhold.",
     malinger: ["Ammoniakk (NH₃) i lufta", "pH i strøet", "Fukt i strøet", "Temperatur og luftfuktighet"],
     kontaktTekst: "Har du en stall vi kan teste i? Vi vil gjerne høre fra deg.",
     knapp: "Ta kontakt",
@@ -155,11 +155,11 @@ const en: TeknologiTekst = {
   hero: {
     etikett: "Technology",
     tittel: ["Biochar, engineered", "for the stable."],
-    ingress: "From lignocellulose to a porous carbon skeleton. This is how Sitka bedding is designed to capture ammonia where it forms.",
+    ingress: "From lignocellulose to a porous carbon skeleton. This is how the biochar is designed to capture ammonia where it forms.",
     scroll: "Scroll",
   },
   intro:
-    "Sitka bedding is a composite material. Sitka spruce shavings provide structure and drainage. Biochar from the same raw material provides a porous carbon skeleton with a large internal surface. Together they are designed to hold moisture and bind nitrogen in the stable, instead of letting it evaporate as ammonia.",
+    "Sitka is a bedding additive made of biochar from Sitka spruce. The biochar is a porous carbon skeleton with a large internal surface. You mix it into the bedding the stable already uses, such as wood shavings, which provide structure and drainage. Together they are designed to hold moisture and bind nitrogen in the stable, instead of letting it evaporate as ammonia.",
   anatomi: {
     nr: "01",
     etikett: "Anatomy",
@@ -198,9 +198,9 @@ const en: TeknologiTekst = {
       {
         nr: "05",
         navn: "Bedding",
-        tittel: "Sitka bedding",
+        tittel: "Mixed into the bedding",
         tekst:
-          "The biochar is mixed with wood shavings. The shavings give a soft, draining base. The biochar is meant to act where urine and manure land, before the nitrogen escapes as ammonia.",
+          "The biochar is mixed into the bedding the stable already uses, such as wood shavings. The shavings give a soft, draining base. The biochar is meant to act where urine and manure land, before the nitrogen escapes as ammonia.",
       },
     ],
   },
@@ -287,7 +287,7 @@ const en: TeknologiTekst = {
     etikett: "Next step",
     tittel: "From theory to measurements.",
     tekst:
-      "We are planning a trial in a real stable. Bedding with biochar will be compared with regular bedding in a control pen, under the same conditions.",
+      "We are planning a trial in a real stable. Regular bedding with biochar mixed in will be compared with regular bedding without biochar in a control pen, under the same conditions.",
     malinger: ["Ammonia (NH₃) in the air", "pH of the bedding", "Moisture in the bedding", "Temperature and humidity"],
     kontaktTekst: "Do you have a stable we could test in? We would love to hear from you.",
     knapp: "Get in touch",

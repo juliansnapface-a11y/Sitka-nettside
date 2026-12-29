@@ -1,6 +1,6 @@
 "use client";
 
-// Teknologisiden: hvordan Sitka-strø virker, forklart på et mer avansert nivå.
+// Teknologisiden: hvordan Sitka strøtilskudd virker, forklart på et mer avansert nivå.
 // Teksten ligger i components/teknologi/tekst.ts
 
 import { useRef } from "react";
